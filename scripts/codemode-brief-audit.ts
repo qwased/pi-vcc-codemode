@@ -17,7 +17,7 @@ import { BRIEF_MAX_LINES, HISTORICAL_NOTE, wrapLongLines } from "../src/core/for
 import { normalize } from "../src/core/normalize";
 import { buildGlobalIndexById } from "../src/core/global-indices";
 import { calibrateCharsPerToken, estimateMessageContentChars } from "../src/core/token-estimate";
-import { applyTailBudget, buildOwnCut } from "../src/hooks/before-compact";
+import { applyTailBudget, briefBudgetCeiling, briefBudgetChars, buildOwnCut } from "../src/hooks/before-compact";
 import { nestedFileOps, nestedFileOpsCount } from "../src/codemode/file-ops";
 import { compileRanked, compileRankedWithDetail, type RankedCompileInput } from "../src/core/summarize";
 import { buildBriefHistory, briefHistoryHasCodemode } from "../src/core/brief-history";
@@ -212,6 +212,51 @@ const droppedLines = (uncapped: BriefLine[], capped: BriefLine[]): string[] => {
   return dropped;
 };
 
+/**
+ * Stored-summary shape per compaction ordinal (0.1.6). Everything here is read
+ * from the summary text itself: counts and lengths only, never message content.
+ */
+interface StoredSummaryStats {
+  toolLines: number;
+  goalLines: number;
+  assistantTextChars: number;
+  markers: number;
+  markerIntent: number;
+}
+
+const bodyOfSummary = (text: string): string => {
+  const idx = text.indexOf("\n\n---\n");
+  return idx >= 0 ? text.slice(idx + "\n\n---\n\n".length) : "";
+};
+
+const storedSummaryStats = (text: string): StoredSummaryStats => {
+  let toolLines = 0;
+  let goalLines = 0;
+  let assistantTextChars = 0;
+  let markers = 0;
+  let markerIntent = 0;
+  let inAssistant = false;
+  for (const line of bodyOfSummary(text).split("\n")) {
+    if (/^\[[^\]]+\]$/.test(line)) {
+      inAssistant = line === "[assistant]";
+      continue;
+    }
+    if (/^\* \(\d+ earlier tool-call entr(?:y|ies) omitted/.test(line)) {
+      markers++;
+      const intent = line.match(/omitted, (\d+) with intent/);
+      if (intent) markerIntent += Number(intent[1]);
+      continue;
+    }
+    if (line.startsWith("* ")) {
+      toolLines++;
+      if (line.startsWith("* codemode goal:")) goalLines++;
+      continue;
+    }
+    if (inAssistant && line.trim().length > 0) assistantTextChars += line.length;
+  }
+  return { toolLines, goalLines, assistantTextChars, markers, markerIntent };
+};
+
 const briefLines = (text: string): string[] => {
   const idx = text.indexOf("\n\n---\n");
   const brief = idx >= 0 ? text.slice(idx + "\n\n---\n".length) : text;
@@ -354,6 +399,16 @@ const result: any = {
     /** Stored details.briefBudget (0.1.5+); older records stay unknown. */
     budgetKnown: 0,
     budgetUnknown: 0,
+    /** Stored details.goalTimeline (0.1.6+); older records stay unknown. */
+    goalTimelineKnown: 0,
+    goalTimelineUnknown: 0,
+    goalTimelineOmitted: 0,
+    goalTimelineCited: 0,
+    /** Omission markers and the annotated rows they report (0.1.6). */
+    markers: 0,
+    markerIntent: 0,
+    /** Per-compaction shape, keyed by the ordinal within its session. */
+    ordinals: [] as Array<StoredSummaryStats & { index: number; goalTimeline: boolean }>,
     recordedBudgets: [] as Array<{
       charsPerToken: number;
       historyBlockCount: number;
@@ -519,6 +574,23 @@ for (const file of listSessionFiles(sessionPath)) {
         // deriving a plausible value that was never stored.
         result.compactions.budgetUnknown++;
       }
+      const storedGoalTimeline = (compactions[i] as any)?.details?.goalTimeline;
+      if (storedGoalTimeline && typeof storedGoalTimeline === "object") {
+        result.compactions.goalTimelineKnown++;
+        result.compactions.goalTimelineOmitted += Number(storedGoalTimeline.omitted ?? 0);
+        result.compactions.goalTimelineCited += Number(storedGoalTimeline.cited ?? 0);
+      } else {
+        // Pre-0.1.6 record: "goal timeline unknown"; never backfilled.
+        result.compactions.goalTimelineUnknown++;
+      }
+      const stats = storedSummaryStats(text);
+      result.compactions.markers += stats.markers;
+      result.compactions.markerIntent += stats.markerIntent;
+      result.compactions.ordinals.push({
+        index: i + 1,
+        ...stats,
+        goalTimeline: Boolean(storedGoalTimeline && typeof storedGoalTimeline === "object"),
+      });
       if (i > 0) {
         const previousLines = briefLines(compactions[i - 1].summary as string).length;
         const retained = countRetained(compactions[i - 1].summary as string, text);
@@ -583,9 +655,8 @@ for (const file of listSessionFiles(sessionPath)) {
         result.newBrief.skippedNoEffectiveCodemode++;
       } else {
         const historyBlocks = normalize(history.messages as any, history.sourceIndices).length;
-        const budgetChars = Math.round(
-          Math.min(BUDGET_CEILING_TOKENS, Math.max(BUDGET_FLOOR_TOKENS, 15 * historyBlocks)) * cpt,
-        );
+        // Same formula and the same host input as the hook (0.1.6 ladder).
+        const budgetChars = briefBudgetChars(historyBlocks, cpt, session.tokensBefore);
         // Compact-all view: the live window after the last compaction is the
         // fresh header source, mirroring the hook's ownCut for this snapshot.
         const lastCompactionIndex = session.branch.map((e: any) => e.type).lastIndexOf("compaction");
@@ -642,7 +713,10 @@ for (const file of listSessionFiles(sessionPath)) {
             maxChars: budgetChars,
             usedChars: detail.usedChars,
             reservedChars: detail.reservedChars,
+            contextTokens: session.tokensBefore,
+            ceilingTokens: briefBudgetCeiling(session.tokensBefore),
           },
+          goalTimeline: detail.goalTimeline ?? null,
           metrics: detail.metrics,
           targets: detail.targets ?? null,
           rates: {
@@ -698,9 +772,8 @@ if (args.includes("--synthetic")) {
   }));
   const history = buildBriefHistory({ branchEntries: entries, globalIndexById: buildGlobalIndexById(entries) });
   const historyBlocks = normalize(history.messages as any, history.sourceIndices).length;
-  const budgetChars = Math.round(
-    Math.min(BUDGET_CEILING_TOKENS, Math.max(BUDGET_FLOOR_TOKENS, 15 * historyBlocks)) * 4,
-  );
+  // Synthetic window: no host token count, so the fail-safe 2,000 ceiling.
+  const budgetChars = briefBudgetChars(historyBlocks, 4, undefined);
   const { summary: newSummary, detail } = compileRankedWithDetail({
     messages: [],
     sourceIndices: [],
@@ -1003,6 +1076,53 @@ const summary = {
     overCeiling: result.compactions.budgetRatios.filter((r: number) => r > 1).length,
     retentionMedian: median(result.compactions.retentionPairs.map((p: any) => p.ratio)),
     retentionPairs: result.compactions.retentionPairs.length,
+    // 0.1.6: the same stored-summary measures grouped by compaction ordinal.
+    // "goalLineShare" is goal rows over tool rows in the stored summary; it is
+    // not the replay's kept/total retention rate, and it is reported as a share
+    // of what survived, nothing else.
+    byOrdinal: (() => {
+      const rows = result.compactions.ordinals as Array<Record<string, any>>;
+      const groups: Record<string, any> = {};
+      for (const row of rows) {
+        // Ordinals past five share a bucket: late compactions are the tail.
+        const key = String(Math.min(Number(row.index), 5));
+        const g = groups[key] ?? {
+          compactions: 0,
+          toolLines: 0,
+          goalLines: 0,
+          assistantTextChars: 0,
+          markers: 0,
+          markerIntent: 0,
+          goalTimelineKnown: 0,
+        };
+        g.compactions++;
+        g.toolLines += Number(row.toolLines ?? 0);
+        g.goalLines += Number(row.goalLines ?? 0);
+        g.assistantTextChars += Number(row.assistantTextChars ?? 0);
+        g.markers += Number(row.markers ?? 0);
+        g.markerIntent += Number(row.markerIntent ?? 0);
+        if (row.goalTimeline) g.goalTimelineKnown++;
+        groups[key] = g;
+      }
+      for (const g of Object.values(groups)) {
+        g.toolLinesPerCompaction = Number((g.toolLines / Math.max(1, g.compactions)).toFixed(1));
+        g.assistantTextCharsPerCompaction = Math.round(g.assistantTextChars / Math.max(1, g.compactions));
+        g.goalLineShare = ratioOf(g.goalLines, g.toolLines);
+      }
+      return groups;
+    })(),
+    // 0.1.6 goal timeline: stored records only; older ones stay unknown.
+    goalTimeline: {
+      known: result.compactions.goalTimelineKnown,
+      unknown: result.compactions.goalTimelineUnknown,
+      omittedLines: result.compactions.goalTimelineOmitted,
+      citedLines: result.compactions.goalTimelineCited,
+    },
+    // 0.1.6 markers: how many, and how many omitted rows they said carried intent.
+    markers: {
+      count: result.compactions.markers,
+      annotatedRows: result.compactions.markerIntent,
+    },
     // 0.1.5 recorded budget: only what was actually stored. Records without it
     // are counted as unknown; nothing is backfilled or inferred.
     recordedBudget: {
@@ -1108,6 +1228,20 @@ const summary = {
           deep256: pooledMetric("assistantTargetDeep256"),
           maxKeep: rows.reduce((max, row) => Math.max(max, row.metrics?.assistantTargetMaxKeep ?? 0), 0),
           buckets,
+        };
+      })(),
+      // 0.1.6: how the compile view rebuilt [Session Goal]. Numbers only.
+      goalTimeline: (() => {
+        const known = rows.filter((row) => row.goalTimeline);
+        const sum = (field: string): number =>
+          known.reduce((total, row) => total + Number(row.goalTimeline?.[field] ?? 0), 0);
+        return {
+          sessions: known.length,
+          unknown: rows.length - known.length,
+          headLines: sum("headLines"),
+          tailLines: sum("tailLines"),
+          omittedLines: sum("omitted"),
+          citedLines: sum("cited"),
         };
       })(),
       // The exact budget account of this compile view (cpt and blocks are real
