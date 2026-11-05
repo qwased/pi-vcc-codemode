@@ -6,6 +6,10 @@
 - 关联文档：[0.1.5 升级计划](../plans/CODEMODE_0.1.5_UPGRADE_PLAN.md)、[围栏截断缺陷报告](./CODEMODE_BRIEF_FENCE_TRUNCATION_BUG.md)、[0.1.4 现场复核](./CODEMODE_0.1.4_FIELD_REVIEW.md)、[0.1.2 讨论记录](./CODEMODE_0.1.2_DISCUSSION_RECORD.md)。
 - 数据边界：不引用任何真实会话正文、路径或会话文件名；文中示例均为合成文本或结构描述。
 
+> **0.2 内容已迁移。** 与 0.2.0 有关的范围、职责划分与覆盖契约已并入
+> [0.1.5 使用感受与 0.2.0 重构方向](./CODEMODE_0.1.5_EXPERIENCE_AND_0.2.0_DIRECTION.md) §13。
+> 本文件只保留 0.1.5 范围的原始讨论记录（已实施并发布），不再作为 0.2 的引用来源。
+
 ## 0. 结论摘要
 
 1. **0.1.5 应完成 6 项**：计划 R1–R5（H1–H5）加围栏配平（P0）。围栏不是"顺手修"：它吞掉的正是 H2/H3/H4 要提供的 `result #N`、`* codemode goal:` 行、省略标记与 `HISTORICAL_NOTE`，因此必须排在 H2/H3 之前，并补计划 T 矩阵缺失的围栏用例。计划 §5 的冻结 golden 差异契约仍需先获批准。
