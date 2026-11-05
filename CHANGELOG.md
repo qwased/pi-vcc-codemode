@@ -2,7 +2,7 @@
 
 All notable changes to `pi-vcc-codemode` are documented in this file.
 
-## [Unreleased]
+## [0.1.6] - 2026-11-06
 
 ### Added
 
@@ -11,7 +11,7 @@ All notable changes to `pi-vcc-codemode` are documented in this file.
 
 ### Changed
 
-- **Unused brief quota is offered to tool rows before the assistant.** The 40/30/30 split, the error/direct reserves, the contraction order and the retry are unchanged; only the borrowing order became user -> tool -> assistant. The tool pool is the only candidate set that grows without bound with the history, so ranking it last dropped the oldest intent on every compaction. In the 26-compaction real replay, intent retention rose from 17.2% to 24.3% and the assistant's kept text fell from 31,830 to 18,677 characters at the same total budget. Additive metrics `quotaToolInitialChars`, `quotaUserFinalChars`, `quotaToolFinalChars` and `quotaAssistantFinalChars` report the limits; `counts` keys and meaning are frozen.
+- **Unused brief quota is offered to tool rows before the assistant.** The 40/30/30 split, the error/direct reserves, the contraction order and the retry are unchanged; only the borrowing order became user -> tool -> assistant. The tool pool is the only candidate set that grows without bound with the history, so ranking it last dropped the oldest intent on every compaction. In the 26-compaction real replay, intent retention rose from 17.2% to 25.7%, codemode rows per compaction from 15.3 to 23.4, and the assistant's kept text fell from 31,830 to 20,079 characters (772 per compaction) at the same total budget. Additive metrics `quotaToolInitialChars`, `quotaUserFinalChars`, `quotaToolFinalChars` and `quotaAssistantFinalChars` report the limits; `counts` keys and meaning are frozen.
 - **Omission markers are executable.** Text and tool markers now print `; recall range:[a, b]`; `scan` requires a query, so the old `; scan saved history #a..#b` could not be run at all. A tool marker whose omitted rows carried `// goal:` adds `, N with intent`. The count is navigation, not proof of success or current state. Marker text is 6 UTF-16 units shorter, which is why one more short row can fit. The legacy `omissionMarker` already used `recall range:[a, b]` and is byte-identical.
 - **Deep sessions get a budget ladder.** The ceiling is `min(3000, 2000 + 0.0025 * max(0, tokensBefore - 200000))` tokens: 200K and below is unchanged, 300K gives 2,250, 410K about 2,525, and 600K+ saturates at 3,000. The 1,100-token floor and the 15-per-block slope are unchanged, a missing or zero `tokensBefore` falls back to 2,000, and no `min(ceiling, needed)` refinement is applied. Only sessions above 200K see more budget.
 - **The allocator fixture is reviewed against a separate 0.1.6 diff list.** `tests/fixtures/allocator-golden.json` stays byte-identical (same SHA-256); 116 of its 242 records are still reproduced exactly, and the other 126 are covered by the two reviewed diff lists (87 from 0.1.5 plus 58 from 0.1.6, of which 19 moved in both). The 0.1.6 list records the 58 intentional changes (50 touched by the marker text, 12 by the borrow order, 4 by both) with the 0.1.5 output as their baseline; the intent count and the budget ladder change no record, because no golden candidate carries `hint.goal` and every case passes `maxChars` explicitly. The 0.1.6 test fails if the registered set and the actual changed set differ in either direction, and the 0.1.5 test now excludes the successor's records from both sides of its set equality.
