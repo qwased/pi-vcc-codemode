@@ -41,15 +41,28 @@ export const extractPreferences = (blocks: NormalizedBlock[]): string[] => {
   return prefs.slice(0, 10);
 };
 
+/** Trailing session-global ref a rendered goal line carries: " ..." + "(#12)". */
+const GOAL_REF_SUFFIX_RE = /\s*\(#\d+\)$/;
+/** The one counted marker a truncated goal timeline appends. */
+const GOAL_OMITTED_RE =
+  /^\(\+\d+ earlier goal lines not shown(?:; recall range:\[\d+, \d+\])?\)$/;
+
 /**
  * Remove preferences that duplicate goals (case-insensitive, trimmed).
  * Called by `buildSections` so that the two sections do not overlap.
+ *
+ * 0.1.6 goal lines carry a `(#N)` ref, and a capped timeline appends one
+ * counted marker. A ref or the marker would never equal a preference line, so
+ * the comparison strips both first and drops the marker (it is not a goal, just
+ * navigation). The old keyword path emits neither, so its behavior is unchanged.
  */
 export const dedupPreferencesAgainstGoals = (
   prefs: string[],
   goals: string[],
 ): string[] => {
-  const norm = (s: string) => s.trim().toLowerCase();
-  const goalSet = new Set(goals.map(norm));
-  return prefs.filter((p) => !goalSet.has(norm(p)));
+  const norm = (s: string) => s.trim().replace(GOAL_REF_SUFFIX_RE, "").trim().toLowerCase();
+  // The counted marker is navigation, not an item: it is ignored on both sides.
+  const isMarker = (s: string) => GOAL_OMITTED_RE.test(s.trim());
+  const goalSet = new Set(goals.filter((goal) => !isMarker(goal)).map(norm));
+  return prefs.filter((p) => !isMarker(p) && !goalSet.has(norm(p)));
 };

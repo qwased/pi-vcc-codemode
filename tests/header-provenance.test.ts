@@ -159,14 +159,27 @@ describe("H4: repeated compactions do not stack the note", () => {
 });
 
 describe("H4: the note does not become state", () => {
-  test("an old uncommitted claim is not rewritten", () => {
-    const history = codemodeHistory(true);
-    const { summary } = compile(history, {
-      previousSummary: "[Session Goal]\n- the change is uncommitted\n- next: run the tests",
+  test("an old uncommitted claim is quoted, never rewritten or resurrected", () => {
+    // 0.1.6 rebuilds the goal section from the effective history: the claim is
+    // quoted with its own #N, and a stored goal line that no longer exists in
+    // the history is not inherited.
+    const history = buildBriefHistory({
+      branchEntries: chain([
+        entry("u1", userMsg("Task: ship the synthetic change without committing it\nthe change is uncommitted\nnext: run the tests")),
+        entry("c1", codemodeCall(codemodeScript("ship the synthetic change", "const a = 1;"))),
+        entry("cr1", codemodeResult()),
+      ]),
+      globalIndexById: undefined,
+    });
+    const { summary, detail } = compile(history, {
+      previousSummary: "[Session Goal]\n- the change is uncommitted\n- stale stored goal",
     });
     expect(summary).toContain("- the change is uncommitted");
+    expect(summary).toContain("the change is uncommitted");
+    expect(summary).not.toContain("stale stored goal");
     // A source reminder only; no invented current state.
     expect(summary).not.toMatch(/now committed|already committed|committed successfully/i);
+    expect(detail.goalTimeline).toMatchObject({ mode: "timeline", headLines: 3, tailLines: 0, omitted: 0 });
     expect(noteCount(summary)).toBe(1);
   });
 

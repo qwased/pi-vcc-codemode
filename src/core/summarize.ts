@@ -1,5 +1,6 @@
 import type { Message } from "@earendil-works/pi-ai";
 import type { FileOps } from "../types";
+import type { GoalTimelineDetail } from "../sections";
 import { normalize } from "./normalize";
 import { filterNoise } from "./filter-noise";
 import { buildSections } from "./build-sections";
@@ -96,6 +97,8 @@ export interface BriefPlanDetail {
     headChars: number;
     tailChars: number;
   }>;
+  /** Additive in 0.1.6: the rebuilt Session Goal's shape; new path only. */
+  goalTimeline?: GoalTimelineDetail;
 }
 
 export interface RankedCompileResult {
@@ -320,12 +323,25 @@ const mergePrevious = (
   return { text: parts.join(SEPARATOR), headerNames: headers.map((part) => part.name) };
 };
 
-/** Header-only variant of mergePrevious for the new codemode path (§8.1). */
-const mergeHeaderParts = (prev: string | undefined, fresh: string): string => {
+/**
+ * Header-only variant of mergePrevious for the new codemode path (§8.1).
+ *
+ * `rebuilt` names the sections that were deterministically rebuilt from the
+ * effective history. Merging their previous copy would re-accumulate drift: the
+ * 0.1.4 Session Goal was minutes-ago text plus the stored lines, capped from
+ * the head, so the original task could disappear with no marker. A rebuilt
+ * section is used as-is; everything else keeps the merge rule.
+ */
+const mergeHeaderParts = (
+  prev: string | undefined,
+  fresh: string,
+  rebuilt: readonly string[] = [],
+): string => {
   if (!prev) return fresh;
   return HEADER_NAMES
     .map((header) => {
       const freshSec = sectionOf(fresh, header);
+      if (rebuilt.includes(header)) return freshSec;
       const prevSec = sectionOf(prev, header).replace(/\n[ \t]+(?=\S)/g, " ");
       return mergeHeaderSection(header, prevSec, freshSec);
     })
@@ -401,9 +417,16 @@ const compileWithEffectiveHistory = (
 
   // Static headers: this round's new messages plus the existing merge rule
   // normally; with edits, the effective history is the only trusted source.
+  // [Session Goal] is rebuilt from the whole effective history every time: head
+  // lines from the first user block with goal text, tail lines from the newest
+  // one, each with its #N. It is never merged with the previous summary's copy,
+  // so no old goal line can outlive its source (with edits, the effective
+  // history is already the only trusted source).
   const data = buildSections({
     blocks,
     headerBlocks: history.hasContextEdits ? historyBlocks : blocks,
+    goalBlocks: historyBlocks,
+    goalTimeline: true,
     outstandingBlocks: blocks,
     fileOps: input.fileOps,
     trackCommands: input.trackCommands,
@@ -412,7 +435,11 @@ const compileWithEffectiveHistory = (
   const freshHeader = formatHeaderSections(data);
   const headerText = history.hasContextEdits
     ? freshHeader
-    : mergeHeaderParts(input.previousSummary ? stripKnownNotes(input.previousSummary) : undefined, freshHeader);
+    : mergeHeaderParts(
+        input.previousSummary ? stripKnownNotes(input.previousSummary) : undefined,
+        freshHeader,
+        ["Session Goal"],
+      );
 
   // A provenance reminder in front of the sections. It is not a section, it is
   // not in HEADER_NAMES/details.sections, and it is charged to the header's own
@@ -460,6 +487,7 @@ const compileWithEffectiveHistory = (
     counts: selection.counts,
     metrics: selection.metrics ?? {},
     ...(selection.targets ? { targets: selection.targets } : {}),
+    ...(data.goalTimeline ? { goalTimeline: data.goalTimeline } : {}),
   };
 
   // No fake empty summary: the caller decides what to do with an explicit

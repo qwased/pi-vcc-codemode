@@ -44,6 +44,123 @@ const isSubstantiveGoal = (text: string): boolean => {
 // so that pasted outputs below the actual instruction do not trigger matches.
 const LEADING_CHARS = 200;
 
+// ── 0.1.6: positional timeline (head = original task, tail = newest ask) ──
+
+/** Head lines taken from the first user block that carries goal text. */
+export const GOAL_TIMELINE_HEAD_LINES = 4;
+/** Tail lines taken from the newest such block (positional, language-independent). */
+export const GOAL_TIMELINE_TAIL_LINES = 2;
+
+export interface GoalLine {
+  text: string;
+  /** Session-global #N of the user entry this line came from. */
+  sourceIndex?: number;
+}
+
+export interface GoalTimeline {
+  lines: GoalLine[];
+  /** Rendered lines that came from the head block / the tail block. */
+  headCount: number;
+  tailCount: number;
+  /** Substantive goal lines the head/tail caps dropped. */
+  omitted: number;
+  /** Bounds of the rendered lines' refs; the omitted lines live inside it. */
+  range?: { min: number; max: number };
+}
+
+const goalLinesOf = (block: NormalizedBlock): string[] => {
+  if (block.kind !== "user") return [];
+  const rawLines = nonEmptyLines(block.text);
+  const truncated = truncateAtTemplate(rawLines);
+  return collapseSkillLines(truncated.filter(isSubstantiveGoal))
+    .map(stripLeadingBullet)
+    .filter((l) => l.length > 5);
+};
+
+/**
+ * Rebuild [Session Goal] from the effective history on every compaction.
+ *
+ * The old rule was "this window's extracted goals + the previous summary's
+ * goal lines, then keep the last 8": on a session whose goals grow it silently
+ * pushed the original task out of the header, and it depended on English verb
+ * tables (TASK_RE / SCOPE_CHANGE_RE) to notice a scope change. This one is
+ * positional instead: the first user block with substantive lines supplies the
+ * original intent (head), the newest such block supplies what was asked last
+ * (tail). No keyword inference and no language detection are involved, so a
+ * Chinese instruction reaches the tail exactly like an English one.
+ *
+ * The caller renders each line with its `#N` reference and appends one
+ * counted marker when `omitted > 0`. This is an excerpt, not a task contract:
+ * it says what was written, never that a goal was met or is still current.
+ */
+export const extractGoalTimeline = (
+  blocks: NormalizedBlock[],
+  options: { headLines?: number; tailLines?: number } = {},
+): GoalTimeline => {
+  const headCap = Math.max(1, options.headLines ?? GOAL_TIMELINE_HEAD_LINES);
+  const tailCap = Math.max(0, options.tailLines ?? GOAL_TIMELINE_TAIL_LINES);
+  const userBlocks = blocks.filter((block) => block.kind === "user");
+
+  let headAt = -1;
+  let headLines: string[] = [];
+  for (let i = 0; i < userBlocks.length; i++) {
+    const lines = goalLinesOf(userBlocks[i]);
+    if (lines.length === 0) continue;
+    headAt = i;
+    headLines = lines;
+    break;
+  }
+  if (headAt < 0) return { lines: [], headCount: 0, tailCount: 0, omitted: 0 };
+
+  const head = userBlocks[headAt];
+  const headKept = headLines.slice(0, headCap);
+  const headDropped = headLines.length - headKept.length;
+  const out: GoalLine[] = headKept.map((text) => ({
+    text: clip(text, MAX_GOAL_CHARS),
+    ...(head.sourceIndex != null ? { sourceIndex: head.sourceIndex } : {}),
+  }));
+
+  // The tail is a different block only. When the first block is also the
+  // newest one, its own extra lines are the omitted set and no line repeats.
+  let tailLines: string[] = [];
+  let tailBlock: NormalizedBlock | undefined;
+  if (tailCap > 0) {
+    for (let i = userBlocks.length - 1; i > headAt; i--) {
+      const lines = goalLinesOf(userBlocks[i]);
+      if (lines.length === 0) continue;
+      tailBlock = userBlocks[i];
+      tailLines = lines;
+      break;
+    }
+  }
+  const tailKept = tailLines.slice(0, tailCap);
+  const tailDropped = tailLines.length - tailKept.length;
+  for (const text of tailKept) {
+    out.push({
+      text: clip(text, MAX_GOAL_CHARS),
+      ...(tailBlock?.sourceIndex != null ? { sourceIndex: tailBlock.sourceIndex } : {}),
+    });
+  }
+
+  let min = Number.POSITIVE_INFINITY;
+  let max = Number.NEGATIVE_INFINITY;
+  let refs = 0;
+  for (const line of out) {
+    if (line.sourceIndex == null) continue;
+    refs++;
+    if (line.sourceIndex < min) min = line.sourceIndex;
+    if (line.sourceIndex > max) max = line.sourceIndex;
+  }
+
+  return {
+    lines: out,
+    headCount: headKept.length,
+    tailCount: tailKept.length,
+    omitted: headDropped + tailDropped,
+    ...(refs > 0 ? { range: { min, max } } : {}),
+  };
+};
+
 export const extractGoals = (blocks: NormalizedBlock[]): string[] => {
   const goals: string[] = [];
   let latestScopeChange: string[] | null = null;

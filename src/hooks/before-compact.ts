@@ -923,6 +923,10 @@ export const registerBeforeCompactHook = (pi: ExtensionAPI) => {
                     contextTokens: preparation.tokensBefore,
                     ceilingTokens: briefBudgetCeiling(preparation.tokensBefore),
                   },
+                  // Additive in 0.1.6; absent on every older record, which a
+                  // reader reports as "goal timeline unknown" instead of
+                  // rebuilding it from stored goal lines.
+                  ...(detail.goalTimeline ? { goalTimeline: detail.goalTimeline } : {}),
                 }
               : {}),
           }

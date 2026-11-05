@@ -473,16 +473,24 @@ describe("compileRanked: history selection and budgets", () => {
   });
 
   test("total chars never exceed the whole-brief budget, even with trimmed headers", () => {
-    const entries = chain([entry("u1", userMsg("Task")), ...codemodeTurn("cm", "work", "src/a.ts")]);
+    const entries = chain([
+      entry("u1", userMsg("keep the whole brief inside its budget")),
+      ...codemodeTurn("cm", "work", "src/a.ts"),
+    ]);
     const history = historyFor(entries);
     const budget = budgetFor(history);
-    const longGoals = Array.from({ length: 8 }, (_, i) =>
-      `- keep the billing pipeline retry semantics identical for invoices batch ${i} and the legacy cron scheduler path`
-    ).join("\n");
-    const summary = compileRanked({
+    // 0.1.6 never merges [Session Goal], so the long stored section that forces
+    // the 20% trim has to be one that still merges (files and commits).
+    const previousSummary = [
+      "[Files And Changes]",
+      ...Array.from({ length: 8 }, (_, i) => `- Modified: src/some/deeply/nested/module-${i}/implementation-${i}.ts`),
+      "[Commits]",
+      ...Array.from({ length: 8 }, (_, i) => `- deadbee${i} keep the billing retry semantics batch ${i}`),
+    ].join("\n");
+    const { summary, detail } = compileRankedWithDetail({
       messages: [],
       sourceIndices: [],
-      previousSummary: `[Session Goal]\n${longGoals}`,
+      previousSummary,
       briefHistory: history,
       briefBudgetChars: budget,
     });
@@ -490,6 +498,9 @@ describe("compileRanked: history selection and budgets", () => {
     // The header is capped at 20% of the remaining budget and says what it dropped.
     expect(summary).toContain("header line");
     expect(summary).toContain("goal: work");
+    // The goal section is the rebuilt one, with its own ref.
+    expect(summary).toContain("- keep the whole brief inside its budget (#0)");
+    expect(detail.goalTimeline).toMatchObject({ mode: "timeline", cited: 1, omitted: 0 });
   });
 
   test("a budget that cannot fit a single candidate returns an explicit empty result", () => {
@@ -543,7 +554,7 @@ describe("compileRankedWithDetail: headerNames (P3)", () => {
   ].join("\n");
 
   const tinyHistory = () => historyFor(chain([
-    entry("u1", userMsg("x")),
+    entry("u1", userMsg("synthetic tiny task\nsecond tiny requirement")),
     entry("c1", codemodeCall(codemodeScript("y", "await tools.bash({ command: 'true' });"))),
     entry("r1", codemodeResult({ calls: [nestedCall({ name: "bash", arguments: { command: "true" } })] })),
     entry("a1", assistantText("z")),
@@ -590,6 +601,10 @@ describe("compileRankedWithDetail: headerNames (P3)", () => {
     // 0.1.5: the 100-char provenance line is charged to the same 20% share, so
     // 1,200 chars now fits one title instead of three (intentional interface
     // change, see docs/patches/0.1.5-brief-navigation.md).
+    // 0.1.6: [Session Goal] is rebuilt from the effective history instead of
+    // being merged, so the two stored goal lines are gone and the fresh block's
+    // own two lines are what the 20% cap trims here. The other four sections
+    // still merge from the previous summary.
     const partial = at(1200);
     expect(partial.detail.headerNames).toEqual(["Session Goal"]);
     // The audit list (pre-trim) still knows about all five merged sections.
@@ -633,6 +648,12 @@ describe("compileRankedWithDetail: headerNames (P3)", () => {
     expect(clipped.detail.headerChars).toBeGreaterThan(0);
     expect(clipped.detail.headerNames).toEqual([]);
     expect(clipped.summary.startsWith("Historical ")).toBe(true);
+    // 0.1.6: the stored goal items are not inherited at all. The narrow header
+    // is clipping the provenance note and the rebuilt goal section, and the
+    // counted marker is what says lines were dropped.
+    expect(clipped.summary).not.toContain("goal item 0");
+    expect(clipped.summary).not.toContain("goal item 9");
+    expect(clipped.summary).toContain("header lines omitted)");
 
     // A whole title line is reported once it survives.
     const whole = at(1200);
@@ -861,8 +882,10 @@ describe("hook: repeated compactions rebuild from raw history", () => {
     for (const summary of summaries) {
       expect(summary).toContain("ROUND_ONE_TASK (#0)");
       expect(summary).toContain("goal: round one write (#1)");
-      // Rebuilt, not re-merged: each round holds exactly one copy.
-      expect(summary.split("ROUND_ONE_TASK (#0)")).toHaveLength(2);
+      // Rebuilt, not re-merged: the original task appears exactly twice, once
+      // as the rebuilt header line and once as the body line, and both carry
+      // the same #0. No later round can add a third copy of the old goal.
+      expect(summary.split("ROUND_ONE_TASK (#0)").length - 1).toBe(2);
       expect(summary).toContain(WRAPPED_HISTORICAL_NOTE);
     }
     expect(summaries[2]).toContain("ROUND_3_TASK");

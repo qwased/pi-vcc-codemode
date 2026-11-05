@@ -135,19 +135,19 @@ describe("R5: the full combination on one controlled session", () => {
     expect(outcome.detail.counts.userKept).toBe(7);
     expect(outcome.detail.counts.userFull).toBe(7);
     expect(outcome.detail.counts.userFolded).toBe(0);
-    // Count the body only: the header's Session Goal also quotes the first
-    // constraint line, so a whole-summary count would see seven.
+    // Count the body only: the rebuilt header quotes the first constraint line
+    // with its own #N, so a whole-summary count would see seven.
     const briefBody = outcome.summary.split("\n\n---\n\n")[1] ?? "";
     expect(briefBody.match(/constraint \d+:/g) ?? []).toHaveLength(6);
 
-    // Breadth cost: 4 more assistant rows folded than 0.1.4 (7 -> 11), and the
-    // kept assistant text drops by 16 units (2228 -> 2212). Both are bounded:
-    // the trade must not silently turn into "fold everything". 0.1.6's
-    // executable text marker is 6 units shorter than 0.1.5's, so one more short
-    // row survives and the body budget stays at 3,690 chars here.
-    expect(outcome.detail.counts.assistantFolded).toBe(11);
+    // Breadth cost: 6 more assistant rows folded than 0.1.4 (7 -> 13), and the
+    // kept assistant text drops by 216 units (2228 -> 2012). Both are bounded:
+    // the trade must not silently turn into "fold everything". 0.1.6 also gives
+    // the two rebuilt goal lines (with their #N) a place in the header, so the
+    // body budget is 3,482 rather than 3,690 chars here.
+    expect(outcome.detail.counts.assistantFolded).toBe(13);
     expect(outcome.detail.counts.assistantFolded).toBeLessThanOrEqual(15);
-    expect(outcome.detail.counts.assistantKeptChars).toBe(2212);
+    expect(outcome.detail.counts.assistantKeptChars).toBe(2012);
     expect(outcome.detail.counts.assistantKeptChars).toBeGreaterThanOrEqual(1900);
     expect(outcome.detail.counts.toolKept).toBe(5);
     expect(outcome.detail.counts.toolOmitted).toBe(0);

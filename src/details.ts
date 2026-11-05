@@ -1,5 +1,6 @@
 import type { CompactionReason } from "./types";
 import type { BriefHistoryLimit } from "./core/brief-history";
+import type { GoalTimelineDetail } from "./sections";
 
 export interface PiVccCompactionDetails {
   compactor: "pi-vcc";
@@ -33,4 +34,10 @@ export interface PiVccCompactionDetails {
     contextTokens?: number;
     ceilingTokens?: number;
   };
+  /**
+   * Additive in 0.1.6: how the new-path Session Goal was rebuilt. Present only
+   * on records written by 0.1.6+; an older record is reported as "goal timeline
+   * unknown", never backfilled from its stored goal lines.
+   */
+  goalTimeline?: GoalTimelineDetail;
 }

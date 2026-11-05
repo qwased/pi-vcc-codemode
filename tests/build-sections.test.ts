@@ -79,6 +79,30 @@ describe("buildSections", () => {
     expect(r.briefTranscript).toBe(rendered);
   });
 
+  it("goalBlocks rebuilds the goal section from a separate source", () => {
+    const fresh: NormalizedBlock[] = [
+      { kind: "user", text: "continue the migration", sourceIndex: 10 },
+    ];
+    const history: NormalizedBlock[] = [
+      { kind: "user", text: "original task: migrate billing", sourceIndex: 0 },
+      { kind: "assistant", text: "work", sourceIndex: 1 },
+    ];
+    const timed = buildSections({
+      blocks: fresh,
+      headerBlocks: fresh,
+      goalBlocks: history,
+      goalTimeline: true,
+    });
+    // The rebuilt line carries its session-global ref.
+    expect(timed.sessionGoal).toEqual(["original task: migrate billing (#0)"]);
+    expect(timed.goalTimeline).toEqual({ headLines: 1, tailLines: 0, omitted: 0, cited: 1, mode: "timeline" });
+
+    // Without the timeline flag the old keyword extraction reads goalBlocks.
+    const keyword = buildSections({ blocks: fresh, headerBlocks: fresh, goalBlocks: history });
+    expect(keyword.sessionGoal).toEqual(["original task: migrate billing"]);
+    expect(keyword.goalTimeline).toBeUndefined();
+  });
+
   it("separates headerBlocks and outstandingBlocks from the fresh window", () => {
     const fresh: NormalizedBlock[] = [
       { kind: "user", text: "continue the migration", sourceIndex: 10 },
