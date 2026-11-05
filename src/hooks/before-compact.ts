@@ -506,13 +506,37 @@ export const resolveSmartKeepUserTurns = (opts: ResolveSmartKeepOptions): Resolv
 };
 
 /**
- * The new-path brief budget (§7.1): round(clamp(15 * blocks, 1100, 2000) * cpt).
- * `blocks` is the normalize() block count of the effective history, never the
- * message count. Exported so the details record and the budget tests share one
- * formula.
+ * Ceiling of the new-path brief budget (0.1.6). The slope and the 1,100-token
+ * floor are unchanged; only deep sessions get a higher ceiling, because a fixed
+ * 2,000-token cap flattens them: at 410K context the effective history is many
+ * times longer than at 50K, yet the brief stayed the same size.
+ *
+ *   ceiling(ctxTokens) = min(3000, 2000 + 0.0025 * max(0, ctxTokens - 200_000))
+ *
+ * Missing or non-positive context tokens fall back to 2,000 (fail-safe): an
+ * unknown session size must never buy more budget. 200K and below is unchanged;
+ * 300K gives 2,250, 410K about 2,525, and 600K+ saturates at 3,000.
  */
-export const briefBudgetChars = (blockCount: number, charsPerToken: number): number =>
-  Math.round(Math.min(2000, Math.max(1100, 15 * blockCount)) * charsPerToken);
+export const briefBudgetCeiling = (contextTokens?: number): number =>
+  typeof contextTokens === "number" && Number.isFinite(contextTokens) && contextTokens > 0
+    ? Math.min(3000, 2000 + 0.0025 * Math.max(0, contextTokens - 200_000))
+    : 2000;
+
+/**
+ * The new-path brief budget (§7.1, §4.5): round(clamp(15 * blocks, 1100,
+ * ceiling(ctx)) * cpt). `blocks` is the normalize() block count of the
+ * effective history, never the message count, and `contextTokens` is the
+ * host's `preparation.tokensBefore` for this compaction. Exported so the
+ * details record and the budget tests share one formula.
+ */
+export const briefBudgetChars = (
+  blockCount: number,
+  charsPerToken: number,
+  contextTokens?: number,
+): number =>
+  Math.round(
+    Math.min(briefBudgetCeiling(contextTokens), Math.max(1100, 15 * blockCount)) * charsPerToken,
+  );
 
 const REASON_MESSAGES: Record<OwnCutCancelReason, string> = {
   no_live_messages: "pi-vcc: Nothing to compact (no live messages)",
@@ -785,7 +809,11 @@ export const registerBeforeCompactHook = (pi: ExtensionAPI) => {
       globalIndexById,
     });
     const briefHistoryBlockCount = normalize(briefHistory.messages as any, briefHistory.sourceIndices).length;
-    const briefBudgetCharsValue = briefBudgetChars(briefHistoryBlockCount, tokenEstimate.charsPerToken);
+    const briefBudgetCharsValue = briefBudgetChars(
+      briefHistoryBlockCount,
+      tokenEstimate.charsPerToken,
+      preparation.tokensBefore,
+    );
     const historyBriefActive = briefHistoryHasCodemode(briefHistory);
 
     // Edited history: [Files And Changes] must not reuse the host aggregate,
@@ -890,6 +918,10 @@ export const registerBeforeCompactHook = (pi: ExtensionAPI) => {
                     maxChars: detail.budgetChars,
                     usedChars: detail.usedChars,
                     reservedChars: detail.reservedChars,
+                    // Additive in 0.1.6: the ladder inputs. Records written by
+                    // older versions lack them and are reported as unknown.
+                    contextTokens: preparation.tokensBefore,
+                    ceilingTokens: briefBudgetCeiling(preparation.tokensBefore),
                   },
                 }
               : {}),

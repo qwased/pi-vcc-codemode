@@ -838,8 +838,14 @@ const numericRange = (candidates: BriefCandidate[]): { min: number; max: number 
   return { min, max };
 };
 
-const scanSuffix = (range: { min: number; max: number } | null): string =>
-  range ? `; scan saved history #${range.min}..#${range.max}` : "";
+/**
+ * The recovery hint shared by both body markers (0.1.6). `scan` needs a
+ * query, so the old `scan saved history #a..#b` text could not be run at all;
+ * `recall range:[a, b]` is a call the reader can copy verbatim. The legacy
+ * `omissionMarker` below already used this shape and stays byte-identical.
+ */
+const rangeSuffix = (range: { min: number; max: number } | null): string =>
+  range ? `; recall range:[${range.min}, ${range.max}]` : "";
 
 /**
  * Formatter for callers that track count/min/max incrementally; it allocates
@@ -849,16 +855,32 @@ export const formatTextOmissionMarker = (
   role: "user" | "assistant",
   count: number,
   range: { min: number; max: number } | null,
-): string => `[${count} older ${role} ${count === 1 ? "message" : "messages"} omitted${scanSuffix(range)}]`;
+): string => `[${count} older ${role} ${count === 1 ? "message" : "messages"} omitted${rangeSuffix(range)}]`;
 
 export const renderTextOmissionMarker = (role: "user" | "assistant", omitted: BriefCandidate[]): string =>
   formatTextOmissionMarker(role, omitted.length, numericRange(omitted));
 
-/** Tool-marker text from a count and an optional numeric range (allocator reuse). */
+const omittedIntentCount = (omitted: BriefCandidate[]): number => {
+  let count = 0;
+  for (const candidate of omitted) if (candidate.hint?.goal) count++;
+  return count;
+};
+
+/**
+ * Tool-marker text from a count and an optional numeric range (allocator
+ * reuse). `intentCount` counts the omitted rows that carried a `// goal:`
+ * annotation. It is navigation only: an annotation never proves that a step
+ * succeeded, finished or is still current, and the marker says nothing of the
+ * kind.
+ */
 export const formatToolOmissionMarker = (
   count: number,
   range: { min: number; max: number } | null,
-): string => `* (${count} earlier tool-call entr${count === 1 ? "y" : "ies"} omitted${scanSuffix(range)})`;
+  intentCount = 0,
+): string =>
+  `* (${count} earlier tool-call entr${count === 1 ? "y" : "ies"} omitted${
+    intentCount > 0 ? `, ${intentCount} with intent` : ""
+  }${rangeSuffix(range)})`;
 
 export const renderToolOmissionMarker = (omitted: BriefCandidate[]): string =>
-  formatToolOmissionMarker(omitted.length, numericRange(omitted));
+  formatToolOmissionMarker(omitted.length, numericRange(omitted), omittedIntentCount(omitted));

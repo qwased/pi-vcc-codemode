@@ -49,14 +49,16 @@ describe("H1: recent long assistant text", () => {
   test("§8.1 matrix: depth is funded by folding older narration inside the same budget", () => {
     // Before 0.1.5 this pool kept 64/64 for the two reports at 1,900-2,200 and
     // folded 2/0/0/0 short rows (0.1.4 used 1,869/2,000/2,064/2,190 chars). The
-    // numbers below are the measured 0.1.5 values: the design target of 256 is
-    // reached, and the cost is 4-6 folded short rows, never extra budget.
+    // numbers below are the measured 0.1.6 values: the design target of 256 is
+    // reached, and the cost is 3-6 folded short rows, never extra budget.
+    // 0.1.6's executable text marker is 6 units shorter than 0.1.5's, so each
+    // used value moved down by exactly that much; counts and keeps are unchanged.
     const { candidates } = reportPool();
     const expected = [
-      { maxChars: 1900, usedChars: 1863, full: 12, folded: 6, long18: 256, long19: 256 },
-      { maxChars: 2000, usedChars: 1961, full: 13, folded: 5, long18: 256, long19: 256 },
-      { maxChars: 2100, usedChars: 2058, full: 14, folded: 4, long18: 256, long19: 256 },
-      { maxChars: 2200, usedChars: 2156, full: 15, folded: 3, long18: 256, long19: 256 },
+      { maxChars: 1900, usedChars: 1857, full: 12, folded: 6, long18: 256, long19: 256 },
+      { maxChars: 2000, usedChars: 1955, full: 13, folded: 5, long18: 256, long19: 256 },
+      { maxChars: 2100, usedChars: 2052, full: 14, folded: 4, long18: 256, long19: 256 },
+      { maxChars: 2200, usedChars: 2150, full: 15, folded: 3, long18: 256, long19: 256 },
     ];
     for (const row of expected) {
       const selection = allocateBriefBudget(candidates, { maxChars: row.maxChars, reservedChars: 0 });

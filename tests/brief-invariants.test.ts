@@ -6,7 +6,7 @@ import { normalize } from "../src/core/normalize";
 import { compileRankedWithDetail } from "../src/core/summarize";
 import { HISTORICAL_NOTE, LIMITED_HISTORY_NOTE, wrapLongLines } from "../src/core/format";
 import { assistantText, userMsg } from "./fixtures";
-import { codemodeCall, codemodeResult, codemodeScript } from "./codemode-fixtures";
+import { codemodeCall, codemodeResult, codemodeScript, nestedCall } from "./codemode-fixtures";
 
 const WORDS = "alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau".split(" ");
 const text = (len: number, seed: number): string => {
@@ -185,6 +185,39 @@ describe("brief invariants: single-char sweeps", () => {
       });
       assertInvariants(result, budget, allowed);
     }
+  });
+});
+
+describe("brief invariants: a codemode history never loses the whole tool channel", () => {
+  test("at the hook floor budget the tool channel keeps at least one row", () => {
+    const messages: any[] = [];
+    for (let i = 0; i < 40; i++) {
+      messages.push(codemodeCall(codemodeScript(`step ${i} synthetic target`, `await tools.bash({ command: "echo ${i}" });`)));
+      messages.push(codemodeResult({ calls: [nestedCall({ name: "bash", arguments: { command: `echo ${i}` } })] }));
+      messages.push(userMsg(text(120, i)));
+      messages.push(assistantText(text(300, i + 50)));
+    }
+    const entries = messages.map((message, i) => ({
+      id: `m${i}`,
+      type: "message",
+      message,
+      parentId: i > 0 ? `m${i - 1}` : undefined,
+    }));
+    const history = buildBriefHistory({ branchEntries: entries });
+    const blocks = filterNoise(normalize(history.messages as any, history.sourceIndices), {
+      keepUserSourceIndex: true,
+    }).length;
+    const budget = briefBudgetChars(blocks, 4);
+    const result = compileRankedWithDetail({
+      messages: [],
+      sourceIndices: [],
+      briefHistory: history,
+      briefBudgetChars: budget,
+    });
+    expect(result.detail.kind).toBe("ok");
+    // "ok" with codemode candidates must not mean an all-narration body.
+    expect(result.detail.counts.toolKept).toBeGreaterThan(0);
+    expect(result.detail.usedChars + result.detail.reservedChars).toBeLessThanOrEqual(budget);
   });
 });
 

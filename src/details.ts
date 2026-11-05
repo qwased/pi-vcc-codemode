@@ -25,5 +25,12 @@ export interface PiVccCompactionDetails {
     maxChars: number;
     usedChars: number;
     reservedChars: number;
+    /**
+     * Additive in 0.1.6: the host's tokensBefore for this compaction and the
+     * ceiling the ladder produced from it. Older records lack both; a reader
+     * reports "budget unknown" rather than deriving them.
+     */
+    contextTokens?: number;
+    ceilingTokens?: number;
   };
 }

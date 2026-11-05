@@ -5,6 +5,7 @@ import { join } from "path";
 import {
   registerBeforeCompactHook,
   PI_VCC_COMPACT_INSTRUCTION,
+  briefBudgetCeiling,
   briefBudgetChars,
 } from "../src/hooks/before-compact";
 import { buildBriefHistory } from "../src/core/brief-history";
@@ -87,6 +88,27 @@ const compileOnce = (branchEntries: any[], charsPerToken: number) => {
   return { result, chars };
 };
 
+/** Same hook path, with the host's context size given directly. */
+const compileOnceWithTokens = (branchEntries: any[], tokensBefore: number | undefined) => {
+  writeFileSync(CONFIG_PATH, JSON.stringify({ debug: false, overrideDefaultCompaction: false }));
+  const { pi, invokeBefore } = createMockPi();
+  registerBeforeCompactHook(pi);
+  const result = invokeBefore(event(branchEntries, tokensBefore as number));
+  return result;
+};
+
+/** Enough renderable blocks that the ceiling, not the 1,100 floor, decides. */
+const buildDeepBranch = (): any[] => {
+  const entries: any[] = [msg("deep-u0", "user", text(120, 0))];
+  for (let i = 1; i <= 80; i++) {
+    entries.push(msg(`deep-u${i}`, "user", text(120, i)));
+    entries.push(msg(`deep-a${i}`, "assistant", text(120, i + 100)));
+  }
+  entries.push({ id: "deep-c1", type: "message", message: codemodeCall(codemodeScript("inspect the deep budget", "const a = 1;")) });
+  entries.push({ id: "deep-r1", type: "message", message: codemodeResult() });
+  return entries;
+};
+
 describe("briefBudget metadata (H5)", () => {
   for (const charsPerToken of [2, 4, 6]) {
     test(`records the real budget at ${charsPerToken} chars/token`, () => {
@@ -126,6 +148,65 @@ describe("briefBudget metadata (H5)", () => {
     expect(briefBudgetChars(74, 4)).toBe(4440);
     expect(briefBudgetChars(133, 4)).toBe(7980);
     expect(briefBudgetChars(134, 4)).toBe(8000);
+  });
+
+  test("the 0.1.6 ladder raises only the ceiling and fails safe without context", () => {
+    // Formula: ceiling(ctx) = min(3000, 2000 + 0.0025 * max(0, ctx - 200K)).
+    expect(briefBudgetCeiling(50_000)).toBe(2000);
+    expect(briefBudgetCeiling(200_000)).toBe(2000);
+    expect(briefBudgetCeiling(300_000)).toBe(2250);
+    expect(briefBudgetCeiling(410_000)).toBe(2525);
+    expect(briefBudgetCeiling(600_000)).toBe(3000);
+    expect(briefBudgetCeiling(1_200_000)).toBe(3000);
+    // Missing, zero or negative context must not buy budget.
+    expect(briefBudgetCeiling(undefined)).toBe(2000);
+    expect(briefBudgetCeiling(0)).toBe(2000);
+    expect(briefBudgetCeiling(-1)).toBe(2000);
+    expect(briefBudgetCeiling(Number.NaN)).toBe(2000);
+
+    // budget = round(clamp(15 * blocks, 1100, ceiling) * charsPerToken)
+    expect(briefBudgetChars(1000, 4, 50_000)).toBe(8000);
+    expect(briefBudgetChars(1000, 4, 200_000)).toBe(8000);
+    expect(briefBudgetChars(1000, 4, 300_000)).toBe(9000);
+    expect(briefBudgetChars(1000, 4, 410_000)).toBe(10100);
+    expect(briefBudgetChars(1000, 4, 600_000)).toBe(12000);
+    expect(briefBudgetChars(1000, 4)).toBe(8000);
+    expect(briefBudgetChars(1000, 4, 0)).toBe(8000);
+    // Shallow sessions stay on the slope and floor: the ladder never adds chars
+    // where 15 * blocks is already below the ceiling.
+    expect(briefBudgetChars(10, 4, 600_000)).toBe(4400);
+    expect(briefBudgetChars(73, 4, 600_000)).toBe(4400);
+  });
+
+  test("a deep session records the ladder inputs and uses the raised ceiling", () => {
+    const branch = buildDeepBranch();
+    const tokensBefore = 410_000;
+    const result = compileOnceWithTokens(branch, tokensBefore);
+    const details = result.compaction.details;
+    const budget = details.briefBudget;
+    expect(budget).toBeDefined();
+    expect(budget!.contextTokens).toBe(tokensBefore);
+    expect(budget!.ceilingTokens).toBe(2525);
+
+    const history = buildBriefHistory({
+      branchEntries: branch,
+      firstKeptEntryId: result.compaction.firstKeptEntryId ?? "",
+    });
+    const blocks = normalize(history.messages as any, history.sourceIndices).length;
+    expect(budget!.historyBlockCount).toBe(blocks);
+    expect(blocks).toBeGreaterThan(134); // the ceiling, not the floor, decides
+    expect(budget!.maxChars).toBe(briefBudgetChars(blocks, budget!.charsPerToken, tokensBefore));
+    expect(budget!.usedChars + budget!.reservedChars).toBe(result.compaction.summary.length);
+    // The same history at 200K or less gets the old cap.
+    expect(budget!.maxChars).toBeGreaterThan(briefBudgetChars(blocks, budget!.charsPerToken, 200_000));
+  });
+
+  test("a missing context size records the fail-safe ceiling", () => {
+    const result = compileOnceWithTokens(buildDeepBranch(), undefined);
+    const budget = result.compaction.details.briefBudget;
+    expect(budget).toBeDefined();
+    expect(budget!.contextTokens).toBeUndefined();
+    expect(budget!.ceilingTokens).toBe(2000);
   });
 
   test("a non-codemode session has no budget metadata", () => {

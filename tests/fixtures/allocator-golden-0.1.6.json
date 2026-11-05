@@ -1,0 +1,2493 @@
+{
+ "generatedForVersion": "0.1.6",
+ "baselineFixture": "allocator-golden.json",
+ "baselineSha256": "a888b1be00e0426635b8e991ac0c6b50bbe8845cf69743f538b05da210999eb5",
+ "predecessorFixture": "allocator-golden-0.1.5.json",
+ "note": "Only the records whose allocator output intentionally changed in 0.1.6. The baseline values are the 0.1.5 outputs (tag v0.1.5); the original allocator-golden.json, its generator and its amended field are untouched. Stages: R1 = borrow order user -> tool -> assistant; R4 = executable omission markers. The intent count (R4's 'N with intent') changes no record, because no golden candidate carries hint.goal; the budget ladder changes none, because every case passes maxChars explicitly.",
+ "stages": {
+  "R1": "borrow order: unused body quota is offered to user, then tool, then assistant; the 40/30/30 split, the error/direct reserves, contraction and the retry are unchanged",
+  "R4": "marker text: text and tool omission markers print '; recall range:[a, b]'; a tool marker with annotated omitted rows prints ', N with intent'"
+ },
+ "cases": [
+  {
+   "id": "numeric-range-marker",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 287,
+    "reservedChars": 10,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",0],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",290],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",2],[\"userFolded\",6],[\"userFull\",0],[\"userKept\",2],[\"userKeptChars\",128],[\"userSourceChars\",480]]",
+    "textSha256": "7c8df24f97b5db34297af0fd6dda630517739c2fd36355bd58af875a22f384c9"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 281,
+    "reservedChars": 10,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",0],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",290],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",2],[\"userFolded\",6],[\"userFull\",0],[\"userKept\",2],[\"userKeptChars\",128],[\"userSourceChars\",480]]",
+    "text": "[user]\n[6 older user messages omitted; recall range:[2, 12]]\nthe quick brown fox jumps over t (#14)\n[omitted 176 of 240 chars; recall #14]\nwhile reviewing src/core/alpha.t\nthe quick brown fox jumps over t (#16)\n[omitted 176 of 240 chars; recall #16]\nlazy dog while reviewing src/co",
+    "textSha256": "77faf4b0bbe263f8f8abcd17f22f7326220ead09883c621bcee2f8ec8736788f"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     2,
+     12
+    ]
+   },
+   "folds": {
+    "user": 6,
+    "assistant": 0,
+    "tool": 0
+   },
+   "countDelta": {},
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 287 -> 281; changed counts: (none)"
+  },
+  {
+   "id": "partial-undefined-fold",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 299,
+    "reservedChars": 0,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",4],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",300],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",1],[\"userFolded\",3],[\"userFull\",0],[\"userKept\",1],[\"userKeptChars\",128],[\"userSourceChars\",200]]",
+    "textSha256": "72208831263d782b8ce2ddc6314cc7f5d344791abc23ecad4a01030137cac46f"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 293,
+    "reservedChars": 0,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",4],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",274],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",1],[\"userFolded\",3],[\"userFull\",0],[\"userKept\",1],[\"userKeptChars\",128],[\"userSourceChars\",200]]",
+    "text": "[user]\n[3 older user messages omitted; recall range:[10, 14]]\n\n[assistant]\n[4 older assistant messages omitted]\n\n[user]\nthe quick brown fox jumps over the lazy dog while reviewing src/ (#16)\n[omitted 72 of 200 chars; recall #16]\nn fox jumps over the lazy dog while the quick brown fox jumps ov",
+    "textSha256": "eae0a45c1033fd7ce497ddf707ba855080fd9a5d18b8d6cdd4a41b6c335df378"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     10,
+     14
+    ]
+   },
+   "folds": {
+    "user": 3,
+    "assistant": 4,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": -26
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 299 -> 293; changed counts: budgetChars"
+  },
+  {
+   "id": "tools-and-text-markers",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 460,
+    "reservedChars": 20,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",0],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",468],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",4],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",2],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",4],[\"toolUnknownKept\",4],[\"toolUnknownOmitted\",2],[\"toolUnknownTotal\",6],[\"userExcerpted\",2],[\"userFolded\",4],[\"userFull\",0],[\"userKept\",2],[\"userKeptChars\",128],[\"userSourceChars\",440]]",
+    "textSha256": "b1e4319b30a1726119f881ec40b5fbbd364ffa9af95464588c66cde2b4dd0dd1"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 454,
+    "reservedChars": 20,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",0],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",462],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",4],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",2],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",4],[\"toolUnknownKept\",4],[\"toolUnknownOmitted\",2],[\"toolUnknownTotal\",6],[\"userExcerpted\",2],[\"userFolded\",4],[\"userFull\",0],[\"userKept\",2],[\"userKeptChars\",128],[\"userSourceChars\",440]]",
+    "text": "[assistant]\n* (2 earlier tool-call entries omitted)\n* bash bun test tests/rank.test\n* Grep allocateBriefBudget\n* Read src/core/beta.ts\n* codemode // goal: measure the all\n\n[user]\n[4 older user messages omitted; recall range:[40, 43]]\nthe quick brown fox jumps over t (#44)\n[omitted 156 of 220 chars; recall #44]\nore/alpha.ts behaviou the quick \nthe quick brown fox jumps over t (#45)\n[omitted 156 of 220 chars; recall #45]\nfox jumps over the lazy dog whi",
+    "textSha256": "04504889ee440c984ba203fa2b80b26ece4de0c727653f4725cb929a8958b42d"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     40,
+     43
+    ]
+   },
+   "folds": {
+    "user": 4,
+    "assistant": 0,
+    "tool": 2
+   },
+   "countDelta": {
+    "budgetChars": -6
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 460 -> 454; changed counts: budgetChars"
+  },
+  {
+   "id": "bash-and-plain-mix",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 869,
+    "reservedChars": 30,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",2],[\"assistantFolded\",0],[\"assistantFull\",0],[\"assistantKept\",2],[\"assistantKeptChars\",128],[\"assistantSourceChars\",520],[\"budgetChars\",853],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",3],[\"userFolded\",0],[\"userFull\",1],[\"userKept\",4],[\"userKeptChars\",452],[\"userSourceChars\",1040]]",
+    "textSha256": "3f1139ce48c21260fec2e0f036c7cc677a7afc4243bc2b852f0f2a001e39b8c6"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 869,
+    "reservedChars": 30,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",2],[\"assistantFolded\",0],[\"assistantFull\",0],[\"assistantKept\",2],[\"assistantKeptChars\",128],[\"assistantSourceChars\",520],[\"budgetChars\",837],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",3],[\"userFolded\",0],[\"userFull\",1],[\"userKept\",4],[\"userKeptChars\",452],[\"userSourceChars\",1040]]",
+    "text": "[assistant]\nthe quick brown fox jumps over t (#60)\n[omitted 196 of 260 chars; recall #60]\nrc/core/alpha.ts behaviour  the \n\n[user]\n$ the quick brown fox jumps over t (#61)\n[omitted 196 of 260 chars; recall #61]\nc the quick brown fox jumps over\n$ the quick brown fox jumps over t (#62)\n[omitted 196 of 260 chars; recall #62]\nhile reviewing src/core/alpha.ts\n\n[assistant]\nthe quick brown fox jumps over t (#63)\n[omitted 196 of 260 chars; recall #63]\ncore/alpha.ts behaviour  the qui\n\n[user]\n$ the quick brown fox jumps over the lazy dog while reviewing src/core/alpha.ts behaviour  the quick brown fox jumps\nthe quick brown fox jumps over the lazy dog the quick brown fox jumps over the lazy dog while reviewing  the quick brown\nfox jumps over the lazy (#64)\n$ the quick brown fox jumps over t (#65)\n[omitted 196 of 260 chars; recall #65]\newing src/core/alpha.ts behaviou",
+    "textSha256": "3f1139ce48c21260fec2e0f036c7cc677a7afc4243bc2b852f0f2a001e39b8c6"
+   },
+   "textChanged": false,
+   "refs": {
+    "added": [],
+    "removed": []
+   },
+   "folds": {
+    "user": 0,
+    "assistant": 0,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": -16
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 869 -> 869; changed counts: budgetChars"
+  },
+  {
+   "id": "small-1",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 344,
+    "reservedChars": 45,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",2],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",409],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",0],[\"userFolded\",2],[\"userFull\",3],[\"userKept\",3],[\"userKeptChars\",204],[\"userSourceChars\",204]]",
+    "textSha256": "a258e2d7c16d339ba8efa7172ffe52e13c89de614d1e3183955b6a9d6445a2fe"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 445,
+    "reservedChars": 45,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",1],[\"assistantFull\",1],[\"assistantKept\",1],[\"assistantKeptChars\",88],[\"assistantSourceChars\",88],[\"budgetChars\",416],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",0],[\"userFolded\",2],[\"userFull\",3],[\"userKept\",3],[\"userKeptChars\",204],[\"userSourceChars\",204]]",
+    "text": "[user]\n[2 older user messages omitted]\n\n[assistant]\n[1 older assistant message omitted; recall range:[12, 12]]\n\n[user]\nthe quick brown fox jumps over the lazy dog while re the quick brown fox j (#13)\nthe quick brown fox jumps over the lazy dog while reviewing src/core/alpha.ts behav the quick brown fox jumps over the\nthe quick br (#15)\n\n[assistant]\nthe quick brown fox jumps over the lazy dog while the quick brown fox jumps over the laz (#16)",
+    "textSha256": "edb0be7d2dd167d07c919b076e745032673736be09e92c6a4556811832e51b84"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     12
+    ]
+   },
+   "folds": {
+    "user": 2,
+    "assistant": 1,
+    "tool": 0
+   },
+   "countDelta": {
+    "assistantFolded": -1,
+    "assistantFull": 1,
+    "assistantKept": 1,
+    "assistantKeptChars": 88,
+    "assistantSourceChars": 88,
+    "budgetChars": 7
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 344 -> 445; changed counts: assistantFolded, assistantFull, assistantKept, assistantKeptChars, assistantSourceChars, budgetChars"
+  },
+  {
+   "id": "small-2",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 201,
+    "reservedChars": 28,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",3],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",250],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",0],[\"userFolded\",3],[\"userFull\",1],[\"userKept\",1],[\"userKeptChars\",38],[\"userSourceChars\",38]]",
+    "textSha256": "291f3a658d162ba091211d2c29cd498a42393e87cfc2b5035ca36db5686b674a"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 189,
+    "reservedChars": 28,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",3],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",250],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",0],[\"userFolded\",3],[\"userFull\",1],[\"userKept\",1],[\"userKeptChars\",38],[\"userSourceChars\",38]]",
+    "text": "[user]\n[3 older user messages omitted; recall range:[20, 24]]\n\n[assistant]\n[3 older assistant messages omitted; recall range:[21, 26]]\n\n[user]\n$ the quick brown fox jumps over the laz (#25)",
+    "textSha256": "18e0c544ee5dad35acb600ac47e434ded7e886c0c828eb120e63b0018384c623"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     20,
+     21,
+     24,
+     26
+    ]
+   },
+   "folds": {
+    "user": 3,
+    "assistant": 3,
+    "tool": 0
+   },
+   "countDelta": {},
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 201 -> 189; changed counts: (none)"
+  },
+  {
+   "id": "small-3",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 584,
+    "reservedChars": 9,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",3],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",560],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",3],[\"userFolded\",0],[\"userFull\",1],[\"userKept\",4],[\"userKeptChars\",328],[\"userSourceChars\",801]]",
+    "textSha256": "ecebaf81a8d8080d32e1f673cebd11515e75623d068eaed73d9c3b3582210ae4"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 544,
+    "reservedChars": 9,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",3],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",524],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",4],[\"userFolded\",0],[\"userFull\",0],[\"userKept\",4],[\"userKeptChars\",256],[\"userSourceChars\",801]]",
+    "text": "[user]\nthe quick brown fox jumps over t (#30)\n[omitted 72 of 136 chars; recall #30]\nfox jumps over the laz the quic\nthe quick brown fox jumps over t (#31)\n[omitted 82 of 146 chars; recall #31]\nrc/core/ the quick brown fox jum\n\n[assistant]\n[3 older assistant messages omitted; recall range:[32, 35]]\n\n[user]\nthe quick brown fox jumps over t\n[omitted 174 of 238 chars; source index unavailable]\ner the lazy dog while reviewing \nthe quick brown fox jumps over t\n[omitted 217 of 281 chars; source index unavailable]\nbrown fox jumps over the lazy do",
+    "textSha256": "20ef6037af66626686e4d6ebf6cdbebdb66d06f92a049787b55ec50fd2fc2867"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [
+     30
+    ],
+    "removed": [
+     32,
+     35
+    ]
+   },
+   "folds": {
+    "user": 0,
+    "assistant": 3,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": -36,
+    "userExcerpted": 1,
+    "userFull": -1,
+    "userKeptChars": -72
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 584 -> 544; changed counts: budgetChars, userExcerpted, userFull, userKeptChars"
+  },
+  {
+   "id": "small-5",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 117,
+    "reservedChars": 50,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",2],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",125],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",0],[\"userFolded\",5],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "cbd78e9f812dbd66408f7b9218497a9c8cec853f9b58634975e597b8dce8e799"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 111,
+    "reservedChars": 50,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",2],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",125],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",0],[\"userFolded\",5],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "text": "[assistant]\n[2 older assistant messages omitted; recall range:[50, 51]]\n\n[user]\n[5 older user messages omitted]",
+    "textSha256": "bf0119d6bc570351c62045dda34f8398d49e330293d4d2d6ba15dc9cab8b557c"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     50,
+     51
+    ]
+   },
+   "folds": {
+    "user": 5,
+    "assistant": 2,
+    "tool": 0
+   },
+   "countDelta": {},
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 117 -> 111; changed counts: (none)"
+  },
+  {
+   "id": "small-8",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 254,
+    "reservedChars": 9,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",1],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",260],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",1],[\"userFolded\",1],[\"userFull\",0],[\"userKept\",1],[\"userKeptChars\",64],[\"userSourceChars\",154]]",
+    "textSha256": "0c11eb5382aa062e8a4629250bfc269c7eba46e62585360f3a678720dff3b3e6"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 242,
+    "reservedChars": 9,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",1],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",260],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",1],[\"userFolded\",1],[\"userFull\",0],[\"userKept\",1],[\"userKeptChars\",64],[\"userSourceChars\",154]]",
+    "text": "[assistant]\n[1 older assistant message omitted; recall range:[80, 80]]\n\n[user]\n[1 older user message omitted; recall range:[81, 81]]\nthe quick brown fox jumps over t (#82)\n[omitted 90 of 154 chars; recall #82]\nrown fox jumps over the lazy dog",
+    "textSha256": "3e862420da41e9a9b8792c3df3e5dec9ada9ae4d23732f327b98b93a068282e5"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     80,
+     80,
+     81,
+     81
+    ]
+   },
+   "folds": {
+    "user": 1,
+    "assistant": 1,
+    "tool": 0
+   },
+   "countDelta": {},
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 254 -> 242; changed counts: (none)"
+  },
+  {
+   "id": "small-11",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 638,
+    "reservedChars": 48,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",1],[\"assistantFull\",1],[\"assistantKept\",2],[\"assistantKeptChars\",88],[\"assistantSourceChars\",228],[\"budgetChars\",611],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",1],[\"userFolded\",0],[\"userFull\",2],[\"userKept\",3],[\"userKeptChars\",326],[\"userSourceChars\",441]]",
+    "textSha256": "bd40bca3a8bf5ff7cf9d0c8d7fd8aebb91ab9ae3f6ecaeb3418c519ed9ea4234"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 632,
+    "reservedChars": 48,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",1],[\"assistantFull\",1],[\"assistantKept\",2],[\"assistantKeptChars\",88],[\"assistantSourceChars\",228],[\"budgetChars\",617],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",1],[\"userFolded\",0],[\"userFull\",2],[\"userKept\",3],[\"userKeptChars\",326],[\"userSourceChars\",441]]",
+    "text": "[assistant]\n[1 older assistant message omitted; recall range:[110, 110]]\nthe quick brown fox jump (#111)\n\n[user]\nthe quick brown fox jumps over the lazy dog the quick brown fox jumps over the lazy dog while reviewing  the quick brown\nfox jumps over the lazy\n\n[assistant]\n$ the quick brown fox jumps over t (#113)\n[omitted 140 of 204 chars; recall #113]\nk brown fox jumps over the lazy \n\n[user]\nthe quick brown fox jumps over the lazy dog while reviewing src/core/alpha.ts behaviour  the quick brown fox jumps  th\n(#114)\nthe quick brown fox jumps over t (#115)\n[omitted 115 of 179 chars; recall #115]\ne reviewing src/core/alpha the q",
+    "textSha256": "359c50618b55036181562ba138e754976f4a40ec2b00d16170a28c18c73483ac"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     110,
+     110
+    ]
+   },
+   "folds": {
+    "user": 0,
+    "assistant": 1,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": 6
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 638 -> 632; changed counts: budgetChars"
+  },
+  {
+   "id": "small-17",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 502,
+    "reservedChars": 36,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",3],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",515],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",3],[\"userFolded\",1],[\"userFull\",0],[\"userKept\",3],[\"userKeptChars\",192],[\"userSourceChars\",658]]",
+    "textSha256": "cb92ac6565bbe08f26da0a368eea6ac6d2bb0cbc39e18827915ae8466d0c3196"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 490,
+    "reservedChars": 36,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",3],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",515],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",3],[\"userFolded\",1],[\"userFull\",0],[\"userKept\",3],[\"userKeptChars\",192],[\"userSourceChars\",658]]",
+    "text": "[user]\n[1 older user message omitted; recall range:[170, 170]]\n\n[assistant]\n[3 older assistant messages omitted; recall range:[171, 175]]\n\n[user]\nthe quick brown fox jumps over t\n[omitted 125 of 189 chars; source index unavailable]\ne quick brown fox jumps over the\nthe quick brown fox jumps over t (#174)\n[omitted 143 of 207 chars; recall #174]\nr  the quick brown fox jumps ove\nthe quick brown fox jumps over t (#176)\n[omitted 198 of 262 chars; recall #176]\naviour  the quick brown fox jump",
+    "textSha256": "2489a5a3690f2cf755143d7fd9df1f2ab0b50f0e4bf697caea184859e46a264f"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     170,
+     170,
+     171,
+     175
+    ]
+   },
+   "folds": {
+    "user": 1,
+    "assistant": 3,
+    "tool": 0
+   },
+   "countDelta": {},
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 502 -> 490; changed counts: (none)"
+  },
+  {
+   "id": "small-18",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 602,
+    "reservedChars": 14,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",2],[\"assistantFull\",1],[\"assistantKept\",2],[\"assistantKeptChars\",245],[\"assistantSourceChars\",379],[\"budgetChars\",624],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",0],[\"userFolded\",0],[\"userFull\",1],[\"userKept\",1],[\"userKeptChars\",188],[\"userSourceChars\",188]]",
+    "textSha256": "9666cb13c0cf69c11ebbbb9f115076000871cdf992803103dfd292907b0d3b28"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 596,
+    "reservedChars": 14,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",2],[\"assistantFull\",1],[\"assistantKept\",2],[\"assistantKeptChars\",245],[\"assistantSourceChars\",379],[\"budgetChars\",624],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",0],[\"userFolded\",0],[\"userFull\",1],[\"userKept\",1],[\"userKeptChars\",188],[\"userSourceChars\",188]]",
+    "text": "[assistant]\n[2 older assistant messages omitted; recall range:[180, 181]]\n$ the quick brown fox jumps over the lazy dog while reviewing src/core the quick brown fox jumps over the lazy dog whil\n(#182)\n\n[user]\nthe quick brown fox jumps over the lazy dog while reviewing src/core/alpha.ts behaviour  the quick brown fox jumps over\nthe lazy dog while reviewing src/core/alpha.ts behaviour  the quick  (#183)\n\n[assistant]\n$ the quick brown fox jumps over the the quick brown fox jumps ove (#184)\n[omitted 134 of 262 chars; recall #184]\ng while reviewing src/core/alpha.ts behavio the quick brown fox ",
+    "textSha256": "78a3de37ff22cae8af4cbb0ad336604a226b2672383af5ddd0a1c2e1eea399e3"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     180,
+     181
+    ]
+   },
+   "folds": {
+    "user": 0,
+    "assistant": 2,
+    "tool": 0
+   },
+   "countDelta": {},
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 602 -> 596; changed counts: (none)"
+  },
+  {
+   "id": "small-20",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 205,
+    "reservedChars": 10,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",3],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",206],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",0],[\"userFolded\",4],[\"userFull\",1],[\"userKept\",1],[\"userKeptChars\",70],[\"userSourceChars\",70]]",
+    "textSha256": "b95e22a6a28cca93ab2aa5e48ee92d10be60b91deb622b334df8e1e46fa2e0a3"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 199,
+    "reservedChars": 10,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",3],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",206],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",0],[\"userFolded\",4],[\"userFull\",1],[\"userKept\",1],[\"userKeptChars\",70],[\"userSourceChars\",70]]",
+    "text": "[user]\n[4 older user messages omitted]\n\n[assistant]\n[3 older assistant messages omitted; recall range:[202, 206]]\n\n[user]\nthe quick brown fox jumps over the lazy dog while reviewing src/core/a (#207)",
+    "textSha256": "aeafbf28dc72bfec13036294eb7a2cdbc4ba2aae47fa4cb339d1beca80fdc93d"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     202,
+     206
+    ]
+   },
+   "folds": {
+    "user": 4,
+    "assistant": 3,
+    "tool": 0
+   },
+   "countDelta": {},
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 205 -> 199; changed counts: (none)"
+  },
+  {
+   "id": "small-21",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 219,
+    "reservedChars": 32,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",3],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",245],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",0],[\"userFolded\",0],[\"userFull\",2],[\"userKept\",2],[\"userKeptChars\",113],[\"userSourceChars\",113]]",
+    "textSha256": "e88301cf3cf58aa648ed4676e1b34c51c00de37e27aa9426ae743a847ebd9e7c"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 213,
+    "reservedChars": 32,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",3],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",245],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",0],[\"userFolded\",0],[\"userFull\",2],[\"userKept\",2],[\"userKeptChars\",113],[\"userSourceChars\",113]]",
+    "text": "[user]\nthe quick brown fox jumps over the lazy dog while reviewing src/core/alpha.ts behavi (#210)\n\n[assistant]\n[3 older assistant messages omitted; recall range:[211, 214]]\n\n[user]\n$ the quick brown fox jumps ove",
+    "textSha256": "f604771b52627c03ffc9c0e9a0a1f39dce68aa920b07fe9034fc18f9bb16b1a2"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     211,
+     214
+    ]
+   },
+   "folds": {
+    "user": 0,
+    "assistant": 3,
+    "tool": 0
+   },
+   "countDelta": {},
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 219 -> 213; changed counts: (none)"
+  },
+  {
+   "id": "small-22",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "budget-too-small",
+    "usedChars": 0,
+    "reservedChars": 37,
+    "counts": "[[\"budgetChars\",10]]",
+    "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "next": {
+    "kind": "budget-too-small",
+    "usedChars": 0,
+    "reservedChars": 37,
+    "counts": "[[\"budgetChars\",-46]]",
+    "text": "",
+    "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "textChanged": false,
+   "refs": {
+    "added": [],
+    "removed": []
+   },
+   "folds": {
+    "user": 0,
+    "assistant": 0,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": -56
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 0 -> 0; changed counts: budgetChars"
+  },
+  {
+   "id": "small-27",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 345,
+    "reservedChars": 48,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",1],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",352],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",1],[\"userFolded\",2],[\"userFull\",1],[\"userKept\",2],[\"userKeptChars\",125],[\"userSourceChars\",279]]",
+    "textSha256": "bfef7c03a22bae5dd2d3e01874b1a5b26dbaac056c9448e0b7c6499c859faee0"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 333,
+    "reservedChars": 48,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",1],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",325],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",1],[\"userFolded\",2],[\"userFull\",1],[\"userKept\",2],[\"userKeptChars\",125],[\"userSourceChars\",279]]",
+    "text": "[user]\n[2 older user messages omitted; recall range:[270, 271]]\n\n[assistant]\n[1 older assistant message omitted; recall range:[272, 272]]\n\n[user]\nthe quick brown fox jumps over the lazy dog while reviewing s (#273)\nthe quick brown fox jumps the qu\n[omitted 154 of 218 chars; source index unavailable]\nng src/core/alpha.t the quick br",
+    "textSha256": "113b8ecf400acdcdae7d341b1b416ec6d1bdc1d137bd412b2151d1cf7f2f67b1"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     270,
+     271,
+     272,
+     272
+    ]
+   },
+   "folds": {
+    "user": 2,
+    "assistant": 1,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": -27
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 345 -> 333; changed counts: budgetChars"
+  },
+  {
+   "id": "small-30",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 717,
+    "reservedChars": 39,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",1],[\"assistantFull\",1],[\"assistantKept\",2],[\"assistantKeptChars\",65],[\"assistantSourceChars\",238],[\"budgetChars\",677],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",2],[\"userFolded\",2],[\"userFull\",1],[\"userKept\",3],[\"userKeptChars\",306],[\"userSourceChars\",635]]",
+    "textSha256": "7080410c8006e034271f04604b8aa31f0d772646b43612a9327b88d6455ef2b4"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 705,
+    "reservedChars": 39,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",1],[\"assistantFull\",1],[\"assistantKept\",2],[\"assistantKeptChars\",65],[\"assistantSourceChars\",238],[\"budgetChars\",669],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",2],[\"userFolded\",2],[\"userFull\",1],[\"userKept\",3],[\"userKeptChars\",306],[\"userSourceChars\",635]]",
+    "text": "[assistant]\n[1 older assistant message omitted; recall range:[300, 300]]\n\n[user]\n[2 older user messages omitted; recall range:[301, 302]]\n\n[assistant]\nthe quick brown fox jumps over t\n[omitted 173 of 237 chars; source index unavailable]\ne quick brown fox jumps over the\n\n[user]\nthe quick brown fox jumps over t (#304)\n[omitted 115 of 179 chars; recall #304]\nx jumps over the lazy dog while \n\n[assistant]\nt\n\n[user]\nthe quick brown fox jumps over the lazy dog while reviewing src/core/alpha.ts behavi the quick brown fox jumps over the\nlazy dog while reviewing src/core/alpha.ts behaviour  the \nthe quick brown fox jumps over t (#307)\n[omitted 214 of 278 chars; recall #307]\nre/a the quick brown fox jumps o",
+    "textSha256": "42693a39d1f93a89c411bdd1842dd009a11d4db2018acf82ab2e817e1dd1d83b"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     300,
+     300,
+     301,
+     302
+    ]
+   },
+   "folds": {
+    "user": 2,
+    "assistant": 1,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": -8
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 717 -> 705; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1006",
+   "hs": [
+    "R1"
+   ],
+   "stages": {
+    "R1": true,
+    "R4": false
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 359,
+    "reservedChars": 13,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",6],[\"assistantFull\",2],[\"assistantKept\",2],[\"assistantKeptChars\",89],[\"assistantSourceChars\",89],[\"budgetChars\",355],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",2],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",3],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",2],[\"toolUnknownKept\",2],[\"toolUnknownOmitted\",3],[\"toolUnknownTotal\",5],[\"userExcerpted\",0],[\"userFolded\",0],[\"userFull\",2],[\"userKept\",2],[\"userKeptChars\",86],[\"userSourceChars\",86]]",
+    "textSha256": "2738d66a7db067328d040593aca6a83716bd7ff34f861ef243d5def6b3e605fd"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 373,
+    "reservedChars": 13,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",7],[\"assistantFull\",1],[\"assistantKept\",1],[\"assistantKeptChars\",4],[\"assistantSourceChars\",4],[\"budgetChars\",362],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",5],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",1],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",4],[\"toolUnknownKept\",5],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",5],[\"userExcerpted\",0],[\"userFolded\",0],[\"userFull\",2],[\"userKept\",2],[\"userKeptChars\",86],[\"userSourceChars\",86]]",
+    "textSha256": "48d021579a7d534a538a81574206081d4fcfc7979e5807b2929ed725e5976346"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [
+     7
+    ],
+    "removed": []
+   },
+   "folds": {
+    "user": 0,
+    "assistant": 7,
+    "tool": 0
+   },
+   "countDelta": {
+    "assistantFolded": 1,
+    "assistantFull": -1,
+    "assistantKept": -1,
+    "assistantKeptChars": -85,
+    "assistantSourceChars": -85,
+    "budgetChars": 7,
+    "toolKept": 3,
+    "toolNormal": 1,
+    "toolOmitted": -3,
+    "toolShort": 2,
+    "toolUnknownKept": 3,
+    "toolUnknownOmitted": -3
+   },
+   "reason": "R1 borrow order: unused quota now goes user -> tool -> assistant (toolKept 2 -> 5, toolOmitted 3 -> 0, assistantKeptChars 89 -> 4); usedChars 359 -> 373; changed counts: assistantFolded, assistantFull, assistantKept, assistantKeptChars, assistantSourceChars, budgetChars, toolKept, toolNormal, toolOmitted, toolShort, toolUnknownKept, toolUnknownOmitted"
+  },
+  {
+   "id": "random-1009",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 635,
+    "reservedChars": 152,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",9],[\"assistantFull\",0],[\"assistantKept\",1],[\"assistantKeptChars\",64],[\"assistantSourceChars\",342],[\"budgetChars\",648],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",4],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",8],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",4],[\"toolUnknownKept\",4],[\"toolUnknownOmitted\",8],[\"toolUnknownTotal\",12],[\"userExcerpted\",2],[\"userFolded\",4],[\"userFull\",0],[\"userKept\",2],[\"userKeptChars\",128],[\"userSourceChars\",497]]",
+    "textSha256": "3c0981cba082e81b97904a0e3f23f85b55bd76e0027c91f52eda6185ffa73bd7"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 629,
+    "reservedChars": 152,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",9],[\"assistantFull\",0],[\"assistantKept\",1],[\"assistantKeptChars\",64],[\"assistantSourceChars\",342],[\"budgetChars\",648],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",4],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",8],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",4],[\"toolUnknownKept\",4],[\"toolUnknownOmitted\",8],[\"toolUnknownTotal\",12],[\"userExcerpted\",2],[\"userFolded\",4],[\"userFull\",0],[\"userKept\",2],[\"userKeptChars\",128],[\"userSourceChars\",497]]",
+    "textSha256": "b8491187eec2e52a822df9612e99d56a4ff74c5d996f93f6d4e93903e068063e"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     106,
+     122
+    ]
+   },
+   "folds": {
+    "user": 4,
+    "assistant": 9,
+    "tool": 8
+   },
+   "countDelta": {},
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 635 -> 629; changed counts: (none)"
+  },
+  {
+   "id": "random-1012",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "budget-too-small",
+    "usedChars": 0,
+    "reservedChars": 35,
+    "counts": "[[\"budgetChars\",-19]]",
+    "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "next": {
+    "kind": "budget-too-small",
+    "usedChars": 0,
+    "reservedChars": 35,
+    "counts": "[[\"budgetChars\",-7]]",
+    "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "textChanged": false,
+   "refs": {
+    "added": [],
+    "removed": []
+   },
+   "folds": {
+    "user": 0,
+    "assistant": 0,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": 12
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 0 -> 0; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1019",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 79,
+    "reservedChars": 1,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",3],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",119],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",0],[\"userFolded\",0],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "867a34ca9aa5a8462f63bbffc4ef94781b21ea6bc90064c5d2af857676b72a5d"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 73,
+    "reservedChars": 1,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",3],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",119],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",0],[\"userFolded\",0],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "12cbef2f5abef1126db49e64f8635380d770adbc2b4acef4ae7a8b3c45982de3"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     100,
+     102
+    ]
+   },
+   "folds": {
+    "user": 0,
+    "assistant": 3,
+    "tool": 0
+   },
+   "countDelta": {},
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 79 -> 73; changed counts: (none)"
+  },
+  {
+   "id": "random-1024",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 159,
+    "reservedChars": 29,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",3],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",171],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",9],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",9],[\"toolUnknownTotal\",9],[\"userExcerpted\",0],[\"userFolded\",3],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "7faf4ad3903ebf5b5c1586d99f6140d250764755d576512731627c3ce5860441"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 153,
+    "reservedChars": 29,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",3],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",144],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",9],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",9],[\"toolUnknownTotal\",9],[\"userExcerpted\",0],[\"userFolded\",3],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "1b4d42f40daea9c857434d46cb10d6ba820d5a5ee199a07646128a91743a5105"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     103,
+     111
+    ]
+   },
+   "folds": {
+    "user": 3,
+    "assistant": 3,
+    "tool": 9
+   },
+   "countDelta": {
+    "budgetChars": -27
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 159 -> 153; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1025",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 2869,
+    "reservedChars": 112,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",3],[\"assistantFolded\",7],[\"assistantFull\",2],[\"assistantKept\",5],[\"assistantKeptChars\",587],[\"assistantSourceChars\",1087],[\"budgetChars\",2717],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",16],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",6],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",10],[\"toolUnknownKept\",16],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",16],[\"userExcerpted\",5],[\"userFolded\",2],[\"userFull\",4],[\"userKept\",9],[\"userKeptChars\",771],[\"userSourceChars\",1544]]",
+    "textSha256": "bace293c1182985127ad8744f8288d05651fe6dcfe14fc3a7b0007cc0df63750"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 2871,
+    "reservedChars": 112,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",3],[\"assistantFolded\",7],[\"assistantFull\",2],[\"assistantKept\",5],[\"assistantKeptChars\",587],[\"assistantSourceChars\",1087],[\"budgetChars\",2719],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",16],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",7],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",9],[\"toolUnknownKept\",16],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",16],[\"userExcerpted\",5],[\"userFolded\",2],[\"userFull\",4],[\"userKept\",9],[\"userKeptChars\",771],[\"userSourceChars\",1544]]",
+    "textSha256": "bfbf7e3b13f67da5c347ef02ef11a236ae2f4daf2f2bcc00c9d85738845d1dd4"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     100,
+     102
+    ]
+   },
+   "folds": {
+    "user": 2,
+    "assistant": 7,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": 2,
+    "toolNormal": 1,
+    "toolShort": -1
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 2869 -> 2871; changed counts: budgetChars, toolNormal, toolShort"
+  },
+  {
+   "id": "random-1026",
+   "hs": [
+    "R1",
+    "R4"
+   ],
+   "stages": {
+    "R1": true,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 680,
+    "reservedChars": 62,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",0],[\"assistantFull\",2],[\"assistantKept\",2],[\"assistantKeptChars\",206],[\"assistantSourceChars\",206],[\"budgetChars\",628],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",4],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",1],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",3],[\"toolUnknownKept\",4],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",4],[\"userExcerpted\",0],[\"userFolded\",1],[\"userFull\",2],[\"userKept\",2],[\"userKeptChars\",173],[\"userSourceChars\",173]]",
+    "textSha256": "1de5c368565e9e4606d0714af5a0c5b9561b50c780872d538ac843b5a3ab3a6b"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 732,
+    "reservedChars": 62,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",0],[\"assistantFull\",1],[\"assistantKept\",2],[\"assistantKeptChars\",143],[\"assistantSourceChars\",206],[\"budgetChars\",688],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",4],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",3],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",1],[\"toolUnknownKept\",4],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",4],[\"userExcerpted\",0],[\"userFolded\",1],[\"userFull\",2],[\"userKept\",2],[\"userKeptChars\",173],[\"userSourceChars\",173]]",
+    "textSha256": "c1b093fd967e169aa58f0b8a209e2e32c02862abc3b498bc9c35b78152ae35fc"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [
+     103
+    ],
+    "removed": []
+   },
+   "folds": {
+    "user": 1,
+    "assistant": 0,
+    "tool": 0
+   },
+   "countDelta": {
+    "assistantExcerpted": 1,
+    "assistantFull": -1,
+    "assistantKeptChars": -63,
+    "budgetChars": 60,
+    "toolNormal": 2,
+    "toolShort": -2
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; R1 borrow order: unused quota now goes user -> tool -> assistant (toolKept 4 -> 4, toolOmitted 0 -> 0, assistantKeptChars 206 -> 143); usedChars 680 -> 732; changed counts: assistantExcerpted, assistantFull, assistantKeptChars, budgetChars, toolNormal, toolShort"
+  },
+  {
+   "id": "random-1033",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 1347,
+    "reservedChars": 158,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",4],[\"assistantFull\",1],[\"assistantKept\",2],[\"assistantKeptChars\",217],[\"assistantSourceChars\",373],[\"budgetChars\",1290],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",8],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",5],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",3],[\"toolUnknownKept\",8],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",8],[\"userExcerpted\",4],[\"userFolded\",10],[\"userFull\",1],[\"userKept\",5],[\"userKeptChars\",289],[\"userSourceChars\",994]]",
+    "textSha256": "5860b8b5f65a3c4074659d922ed5fab2ad66ab60d6f69918ac332b6a2bc011e2"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 1385,
+    "reservedChars": 158,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",4],[\"assistantFull\",1],[\"assistantKept\",2],[\"assistantKeptChars\",217],[\"assistantSourceChars\",373],[\"budgetChars\",1304],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",8],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",5],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",3],[\"toolUnknownKept\",8],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",8],[\"userExcerpted\",3],[\"userFolded\",10],[\"userFull\",2],[\"userKept\",5],[\"userKeptChars\",373],[\"userSourceChars\",994]]",
+    "textSha256": "020ce6a5942ab26013dbcb27ed5366563068fda922dc832ec7b873d1dfeac9fb"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     100,
+     111,
+     124
+    ]
+   },
+   "folds": {
+    "user": 10,
+    "assistant": 4,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": 14,
+    "userExcerpted": -1,
+    "userFull": 1,
+    "userKeptChars": 84
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 1347 -> 1385; changed counts: budgetChars, userExcerpted, userFull, userKeptChars"
+  },
+  {
+   "id": "random-1034",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 1584,
+    "reservedChars": 10,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",11],[\"assistantFull\",3],[\"assistantKept\",4],[\"assistantKeptChars\",311],[\"assistantSourceChars\",487],[\"budgetChars\",1497],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",9],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",4],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",5],[\"toolUnknownKept\",9],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",9],[\"userExcerpted\",3],[\"userFolded\",2],[\"userFull\",2],[\"userKept\",5],[\"userKeptChars\",387],[\"userSourceChars\",958]]",
+    "textSha256": "fbdf5e90d6c8001cf3ac3fc4b1cf3eb70e834281e9c6fdfc5df78ca4e19a013e"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 1578,
+    "reservedChars": 10,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",11],[\"assistantFull\",3],[\"assistantKept\",4],[\"assistantKeptChars\",311],[\"assistantSourceChars\",487],[\"budgetChars\",1503],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",9],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",4],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",5],[\"toolUnknownKept\",9],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",9],[\"userExcerpted\",3],[\"userFolded\",2],[\"userFull\",2],[\"userKept\",5],[\"userKeptChars\",387],[\"userSourceChars\",958]]",
+    "textSha256": "e192b822e74636bff882496100045fe9dd5357cd3234819f0195c97a583b75ed"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     101,
+     102
+    ]
+   },
+   "folds": {
+    "user": 2,
+    "assistant": 11,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": 6
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 1584 -> 1578; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1044",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "budget-too-small",
+    "usedChars": 0,
+    "reservedChars": 23,
+    "counts": "[[\"budgetChars\",-89]]",
+    "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "next": {
+    "kind": "budget-too-small",
+    "usedChars": 0,
+    "reservedChars": 23,
+    "counts": "[[\"budgetChars\",-71]]",
+    "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "textChanged": false,
+   "refs": {
+    "added": [],
+    "removed": []
+   },
+   "folds": {
+    "user": 0,
+    "assistant": 0,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": 18
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 0 -> 0; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1053",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 323,
+    "reservedChars": 62,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",4],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",324],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",4],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",4],[\"toolUnknownTotal\",4],[\"userExcerpted\",1],[\"userFolded\",2],[\"userFull\",0],[\"userKept\",1],[\"userKeptChars\",64],[\"userSourceChars\",177]]",
+    "textSha256": "cbaba7e7a3808cb9a9a09af3a2117f3a43fc3c65ba9afdc69c66e2234dd2764b"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 311,
+    "reservedChars": 62,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",4],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",305],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",4],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",4],[\"toolUnknownTotal\",4],[\"userExcerpted\",1],[\"userFolded\",2],[\"userFull\",0],[\"userKept\",1],[\"userKeptChars\",64],[\"userSourceChars\",177]]",
+    "textSha256": "ac3c7c56165703434710fc5d4ba2385bbe87515caa7da07ee2e73c681f186c38"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     100,
+     101,
+     102,
+     108
+    ]
+   },
+   "folds": {
+    "user": 2,
+    "assistant": 4,
+    "tool": 4
+   },
+   "countDelta": {
+    "budgetChars": -19
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 323 -> 311; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1057",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 622,
+    "reservedChars": 134,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",8],[\"assistantFull\",1],[\"assistantKept\",1],[\"assistantKeptChars\",11],[\"assistantSourceChars\",11],[\"budgetChars\",595],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",5],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",3],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",5],[\"toolUnknownKept\",5],[\"toolUnknownOmitted\",3],[\"toolUnknownTotal\",8],[\"userExcerpted\",2],[\"userFolded\",3],[\"userFull\",0],[\"userKept\",2],[\"userKeptChars\",192],[\"userSourceChars\",750]]",
+    "textSha256": "ce711aff15b97601f5232cdfb231f0eca72a3019e4cdc2ddb4bb979b88330b0c"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 590,
+    "reservedChars": 134,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",8],[\"assistantFull\",1],[\"assistantKept\",1],[\"assistantKeptChars\",11],[\"assistantSourceChars\",11],[\"budgetChars\",544],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",4],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",4],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",4],[\"toolUnknownKept\",4],[\"toolUnknownOmitted\",4],[\"toolUnknownTotal\",8],[\"userExcerpted\",2],[\"userFolded\",3],[\"userFull\",0],[\"userKept\",2],[\"userKeptChars\",192],[\"userSourceChars\",750]]",
+    "textSha256": "cf6f6c52046f0eaaa67d09bc3a2cfee3c3f03125562bcd11146f7d0d162ff6fe"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": []
+   },
+   "folds": {
+    "user": 3,
+    "assistant": 8,
+    "tool": 4
+   },
+   "countDelta": {
+    "budgetChars": -51,
+    "toolKept": -1,
+    "toolOmitted": 1,
+    "toolShort": -1,
+    "toolUnknownKept": -1,
+    "toolUnknownOmitted": 1
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 622 -> 590; changed counts: budgetChars, toolKept, toolOmitted, toolShort, toolUnknownKept, toolUnknownOmitted"
+  },
+  {
+   "id": "random-1061",
+   "hs": [
+    "R1",
+    "R4"
+   ],
+   "stages": {
+    "R1": true,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 1337,
+    "reservedChars": 187,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",2],[\"assistantFolded\",13],[\"assistantFull\",0],[\"assistantKept\",2],[\"assistantKeptChars\",192],[\"assistantSourceChars\",615],[\"budgetChars\",1269],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",9],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",6],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",3],[\"toolUnknownKept\",9],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",9],[\"userExcerpted\",2],[\"userFolded\",2],[\"userFull\",2],[\"userKept\",4],[\"userKeptChars\",395],[\"userSourceChars\",835]]",
+    "textSha256": "cf8024fbe570fe049601800ab02ea73cd38e99a755934cfbb687f468fac15a88"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 1393,
+    "reservedChars": 187,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",2],[\"assistantFolded\",13],[\"assistantFull\",0],[\"assistantKept\",2],[\"assistantKeptChars\",256],[\"assistantSourceChars\",615],[\"budgetChars\",1323],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",9],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",8],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",1],[\"toolUnknownKept\",9],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",9],[\"userExcerpted\",2],[\"userFolded\",2],[\"userFull\",2],[\"userKept\",4],[\"userKeptChars\",331],[\"userSourceChars\",835]]",
+    "textSha256": "24cfdf9b15f79bba9e5ace250c26257033344094f2465ce8a8c5f53d9f55819c"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": []
+   },
+   "folds": {
+    "user": 2,
+    "assistant": 13,
+    "tool": 0
+   },
+   "countDelta": {
+    "assistantKeptChars": 64,
+    "budgetChars": 54,
+    "toolNormal": 2,
+    "toolShort": -2,
+    "userKeptChars": -64
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; R1 borrow order: unused quota now goes user -> tool -> assistant (toolKept 9 -> 9, toolOmitted 0 -> 0, assistantKeptChars 192 -> 256); usedChars 1337 -> 1393; changed counts: assistantKeptChars, budgetChars, toolNormal, toolShort, userKeptChars"
+  },
+  {
+   "id": "random-1063",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 172,
+    "reservedChars": 122,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",2],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",250],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",1],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",1],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",1],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",1],[\"userExcerpted\",0],[\"userFolded\",3],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "26d45c1576ec2fa2325a058bbaefbe00cd4910ed109a5cee61c944f265784b4b"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 166,
+    "reservedChars": 122,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",2],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",256],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",1],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",1],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",1],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",1],[\"userExcerpted\",0],[\"userFolded\",3],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "ba7846bc82e93ec0a40d9c407c0fb2e2ebaf7c3a106d3ae4ebc25a48c8c90f51"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     102,
+     103
+    ]
+   },
+   "folds": {
+    "user": 3,
+    "assistant": 2,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": 6
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 172 -> 166; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1064",
+   "hs": [
+    "R1"
+   ],
+   "stages": {
+    "R1": true,
+    "R4": false
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 1430,
+    "reservedChars": 75,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",3],[\"assistantFolded\",8],[\"assistantFull\",0],[\"assistantKept\",3],[\"assistantKeptChars\",192],[\"assistantSourceChars\",532],[\"budgetChars\",1323],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",9],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",7],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",9],[\"toolUnknownKept\",9],[\"toolUnknownOmitted\",7],[\"toolUnknownTotal\",16],[\"userExcerpted\",3],[\"userFolded\",6],[\"userFull\",2],[\"userKept\",5],[\"userKeptChars\",337],[\"userSourceChars\",1060]]",
+    "textSha256": "ac28c4b85c93a140303780e4695fd82746f513d43187cfda798ed6a52aeecdce"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 1430,
+    "reservedChars": 75,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",3],[\"assistantFolded\",8],[\"assistantFull\",0],[\"assistantKept\",3],[\"assistantKeptChars\",192],[\"assistantSourceChars\",532],[\"budgetChars\",1344],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",9],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",7],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",9],[\"toolUnknownKept\",9],[\"toolUnknownOmitted\",7],[\"toolUnknownTotal\",16],[\"userExcerpted\",3],[\"userFolded\",6],[\"userFull\",2],[\"userKept\",5],[\"userKeptChars\",337],[\"userSourceChars\",1060]]",
+    "textSha256": "ac28c4b85c93a140303780e4695fd82746f513d43187cfda798ed6a52aeecdce"
+   },
+   "textChanged": false,
+   "refs": {
+    "added": [],
+    "removed": []
+   },
+   "folds": {
+    "user": 6,
+    "assistant": 8,
+    "tool": 7
+   },
+   "countDelta": {
+    "budgetChars": 21
+   },
+   "reason": "R1 borrow order: unused quota now goes user -> tool -> assistant (toolKept 9 -> 9, toolOmitted 7 -> 7, assistantKeptChars 192 -> 192); usedChars 1430 -> 1430; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1065",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "budget-too-small",
+    "usedChars": 0,
+    "reservedChars": 15,
+    "counts": "[[\"budgetChars\",-63]]",
+    "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "next": {
+    "kind": "budget-too-small",
+    "usedChars": 0,
+    "reservedChars": 15,
+    "counts": "[[\"budgetChars\",-45]]",
+    "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "textChanged": false,
+   "refs": {
+    "added": [],
+    "removed": []
+   },
+   "folds": {
+    "user": 0,
+    "assistant": 0,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": 18
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 0 -> 0; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1072",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "budget-too-small",
+    "usedChars": 0,
+    "reservedChars": 38,
+    "counts": "[[\"budgetChars\",14]]",
+    "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "next": {
+    "kind": "budget-too-small",
+    "usedChars": 0,
+    "reservedChars": 38,
+    "counts": "[[\"budgetChars\",-40]]",
+    "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "textChanged": false,
+   "refs": {
+    "added": [],
+    "removed": []
+   },
+   "folds": {
+    "user": 0,
+    "assistant": 0,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": -54
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 0 -> 0; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1073",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 286,
+    "reservedChars": 79,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",3],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",296],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",1],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",7],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",1],[\"toolUnknownKept\",1],[\"toolUnknownOmitted\",7],[\"toolUnknownTotal\",8],[\"userExcerpted\",0],[\"userFolded\",10],[\"userFull\",1],[\"userKept\",1],[\"userKeptChars\",63],[\"userSourceChars\",63]]",
+    "textSha256": "ebe371d32c49d678c5df54ab91feb0f8cf69995c233719c08c6bc4d7f205a720"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 280,
+    "reservedChars": 79,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",3],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",264],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",1],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",7],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",1],[\"toolUnknownKept\",1],[\"toolUnknownOmitted\",7],[\"toolUnknownTotal\",8],[\"userExcerpted\",0],[\"userFolded\",10],[\"userFull\",1],[\"userKept\",1],[\"userKeptChars\",63],[\"userSourceChars\",63]]",
+    "textSha256": "4c63cd359d9b475507b574488590893e3fa232c1ab90aea7661685a78ca2d8ec"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     110,
+     116
+    ]
+   },
+   "folds": {
+    "user": 10,
+    "assistant": 3,
+    "tool": 7
+   },
+   "countDelta": {
+    "budgetChars": -32
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 286 -> 280; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1074",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 1393,
+    "reservedChars": 190,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",0],[\"assistantFull\",2],[\"assistantKept\",3],[\"assistantKeptChars\",330],[\"assistantSourceChars\",583],[\"budgetChars\",1314],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",10],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",3],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",7],[\"toolUnknownKept\",10],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",10],[\"userExcerpted\",3],[\"userFolded\",3],[\"userFull\",2],[\"userKept\",5],[\"userKeptChars\",265],[\"userSourceChars\",942]]",
+    "textSha256": "dd2da82bc0bdd687567676a8472ff5b22be2c66550bd4060e1ee2c705572d2e4"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 1387,
+    "reservedChars": 190,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",0],[\"assistantFull\",2],[\"assistantKept\",3],[\"assistantKeptChars\",330],[\"assistantSourceChars\",583],[\"budgetChars\",1299],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",10],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",3],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",7],[\"toolUnknownKept\",10],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",10],[\"userExcerpted\",3],[\"userFolded\",3],[\"userFull\",2],[\"userKept\",5],[\"userKeptChars\",265],[\"userSourceChars\",942]]",
+    "textSha256": "db26fe87e88e01eaed3af964c1b1d4ca0a7fbee4377f4af90911ebb45c561c61"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     101,
+     103
+    ]
+   },
+   "folds": {
+    "user": 3,
+    "assistant": 0,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": -15
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 1393 -> 1387; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1076",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 1580,
+    "reservedChars": 20,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",2],[\"assistantFolded\",3],[\"assistantFull\",1],[\"assistantKept\",3],[\"assistantKeptChars\",272],[\"assistantSourceChars\",768],[\"budgetChars\",1508],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",8],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",7],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",1],[\"toolUnknownKept\",8],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",8],[\"userExcerpted\",2],[\"userFolded\",2],[\"userFull\",2],[\"userKept\",4],[\"userKeptChars\",482],[\"userSourceChars\",1069]]",
+    "textSha256": "94d8ce65080c84ebad0f1c9b4914cb3bf39fa44d0e4e83c0c97f751a143e15fb"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 1572,
+    "reservedChars": 20,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",2],[\"assistantFolded\",2],[\"assistantFull\",2],[\"assistantKept\",4],[\"assistantKeptChars\",306],[\"assistantSourceChars\",802],[\"budgetChars\",1514],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",8],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",8],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",8],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",8],[\"userExcerpted\",2],[\"userFolded\",2],[\"userFull\",2],[\"userKept\",4],[\"userKeptChars\",418],[\"userSourceChars\",1069]]",
+    "textSha256": "8e86a77db4d0d05a8b0efed2ba5cffd40a5926568cdbea9b0783ebfabcd930e8"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     101
+    ]
+   },
+   "folds": {
+    "user": 2,
+    "assistant": 2,
+    "tool": 0
+   },
+   "countDelta": {
+    "assistantFolded": -1,
+    "assistantFull": 1,
+    "assistantKept": 1,
+    "assistantKeptChars": 34,
+    "assistantSourceChars": 34,
+    "budgetChars": 6,
+    "toolNormal": 1,
+    "toolShort": -1,
+    "userKeptChars": -64
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 1580 -> 1572; changed counts: assistantFolded, assistantFull, assistantKept, assistantKeptChars, assistantSourceChars, budgetChars, toolNormal, toolShort, userKeptChars"
+  },
+  {
+   "id": "random-1080",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 723,
+    "reservedChars": 56,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",12],[\"assistantFull\",2],[\"assistantKept\",2],[\"assistantKeptChars\",117],[\"assistantSourceChars\",117],[\"budgetChars\",701],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",4],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",7],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",4],[\"toolUnknownKept\",4],[\"toolUnknownOmitted\",7],[\"toolUnknownTotal\",11],[\"userExcerpted\",1],[\"userFolded\",12],[\"userFull\",1],[\"userKept\",2],[\"userKeptChars\",173],[\"userSourceChars\",490]]",
+    "textSha256": "f83e05308e4302349baa8a07ea8e06af541de8345693153b3c5e3561950c72b3"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 717,
+    "reservedChars": 56,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",12],[\"assistantFull\",2],[\"assistantKept\",2],[\"assistantKeptChars\",117],[\"assistantSourceChars\",117],[\"budgetChars\",707],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",4],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",7],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",4],[\"toolUnknownKept\",4],[\"toolUnknownOmitted\",7],[\"toolUnknownTotal\",11],[\"userExcerpted\",1],[\"userFolded\",12],[\"userFull\",1],[\"userKept\",2],[\"userKeptChars\",173],[\"userSourceChars\",490]]",
+    "textSha256": "3a553aad097cf412bc1f54fff6ccafda8833a708b6b8a232e26ccf005519c6c4"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     100,
+     128
+    ]
+   },
+   "folds": {
+    "user": 12,
+    "assistant": 12,
+    "tool": 7
+   },
+   "countDelta": {
+    "budgetChars": 6
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 723 -> 717; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1082",
+   "hs": [
+    "R1"
+   ],
+   "stages": {
+    "R1": true,
+    "R4": false
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 1523,
+    "reservedChars": 16,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",2],[\"assistantFolded\",0],[\"assistantFull\",2],[\"assistantKept\",4],[\"assistantKeptChars\",340],[\"assistantSourceChars\",755],[\"budgetChars\",1451],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",8],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",4],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",4],[\"toolUnknownKept\",8],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",8],[\"userExcerpted\",4],[\"userFolded\",4],[\"userFull\",2],[\"userKept\",6],[\"userKeptChars\",302],[\"userSourceChars\",989]]",
+    "textSha256": "12a3f3eb0c4b4170dd1c23c2b3feff7c1ea5ab52b453caf776d2acdeeceb632e"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 1518,
+    "reservedChars": 16,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",2],[\"assistantFolded\",1],[\"assistantFull\",1],[\"assistantKept\",3],[\"assistantKeptChars\",259],[\"assistantSourceChars\",674],[\"budgetChars\",1451],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",8],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",5],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",3],[\"toolUnknownKept\",8],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",8],[\"userExcerpted\",4],[\"userFolded\",4],[\"userFull\",2],[\"userKept\",6],[\"userKeptChars\",302],[\"userSourceChars\",989]]",
+    "textSha256": "fcf63527ed209807707a911e74b3e2b53d92ce273b90760fc86bcc0a6e53c07f"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": []
+   },
+   "folds": {
+    "user": 4,
+    "assistant": 1,
+    "tool": 0
+   },
+   "countDelta": {
+    "assistantFolded": 1,
+    "assistantFull": -1,
+    "assistantKept": -1,
+    "assistantKeptChars": -81,
+    "assistantSourceChars": -81,
+    "toolNormal": 1,
+    "toolShort": -1
+   },
+   "reason": "R1 borrow order: unused quota now goes user -> tool -> assistant (toolKept 8 -> 8, toolOmitted 0 -> 0, assistantKeptChars 340 -> 259); usedChars 1523 -> 1518; changed counts: assistantFolded, assistantFull, assistantKept, assistantKeptChars, assistantSourceChars, toolNormal, toolShort"
+  },
+  {
+   "id": "random-1101",
+   "hs": [
+    "R1"
+   ],
+   "stages": {
+    "R1": true,
+    "R4": false
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 168,
+    "reservedChars": 6,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",5],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",147],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",2],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",2],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",2],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",2],[\"userExcerpted\",0],[\"userFolded\",5],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "4a49355fa59eb2e8fcd5d0110386cb1f8a956acf80616351003b843b0845e203"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 168,
+    "reservedChars": 6,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",5],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",173],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",2],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",2],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",2],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",2],[\"userExcerpted\",0],[\"userFolded\",5],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "4a49355fa59eb2e8fcd5d0110386cb1f8a956acf80616351003b843b0845e203"
+   },
+   "textChanged": false,
+   "refs": {
+    "added": [],
+    "removed": []
+   },
+   "folds": {
+    "user": 5,
+    "assistant": 5,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": 26
+   },
+   "reason": "R1 borrow order: unused quota now goes user -> tool -> assistant (toolKept 2 -> 2, toolOmitted 0 -> 0, assistantKeptChars 0 -> 0); usedChars 168 -> 168; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1102",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 1496,
+    "reservedChars": 92,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",3],[\"assistantFull\",2],[\"assistantKept\",3],[\"assistantKeptChars\",265],[\"assistantSourceChars\",397],[\"budgetChars\",1455],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",3],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",3],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",3],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",3],[\"userExcerpted\",1],[\"userFolded\",0],[\"userFull\",3],[\"userKept\",4],[\"userKeptChars\",736],[\"userSourceChars\",925]]",
+    "textSha256": "7207542d08d124de3024e9136df0d118fb1925052a63c50cab1866ac0d000709"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 1490,
+    "reservedChars": 92,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",3],[\"assistantFull\",2],[\"assistantKept\",3],[\"assistantKeptChars\",265],[\"assistantSourceChars\",397],[\"budgetChars\",1463],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",3],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",3],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",3],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",3],[\"userExcerpted\",1],[\"userFolded\",0],[\"userFull\",3],[\"userKept\",4],[\"userKeptChars\",736],[\"userSourceChars\",925]]",
+    "textSha256": "b8274e46445e5dee7dabc110e94a8a005501add614cd85d2890902bde35bfca4"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     100,
+     104
+    ]
+   },
+   "folds": {
+    "user": 0,
+    "assistant": 3,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": 8
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 1496 -> 1490; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1106",
+   "hs": [
+    "R1"
+   ],
+   "stages": {
+    "R1": true,
+    "R4": false
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 155,
+    "reservedChars": 12,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",0],[\"assistantFull\",1],[\"assistantKept\",1],[\"assistantKeptChars\",104],[\"assistantSourceChars\",104],[\"budgetChars\",182],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",1],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",1],[\"toolUnknownKept\",1],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",1],[\"userExcerpted\",0],[\"userFolded\",0],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "304d32e6d53252a86b58c45adfddc742969e97ce290f8b6a27bf0b04ca8c3613"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 143,
+    "reservedChars": 12,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",1],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",182],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",1],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",1],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",1],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",1],[\"userExcerpted\",0],[\"userFolded\",0],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "670ed85aa7c5c710a919978bb1e691948cc0e614b03f235e4d0352ebac4f7847"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     100
+    ]
+   },
+   "folds": {
+    "user": 0,
+    "assistant": 1,
+    "tool": 0
+   },
+   "countDelta": {
+    "assistantFolded": 1,
+    "assistantFull": -1,
+    "assistantKept": -1,
+    "assistantKeptChars": -104,
+    "assistantSourceChars": -104,
+    "toolNormal": 1,
+    "toolShort": -1
+   },
+   "reason": "R1 borrow order: unused quota now goes user -> tool -> assistant (toolKept 1 -> 1, toolOmitted 0 -> 0, assistantKeptChars 104 -> 0); usedChars 155 -> 143; changed counts: assistantFolded, assistantFull, assistantKept, assistantKeptChars, assistantSourceChars, toolNormal, toolShort"
+  },
+  {
+   "id": "random-1108",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 2674,
+    "reservedChars": 155,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",2],[\"assistantFolded\",3],[\"assistantFull\",3],[\"assistantKept\",5],[\"assistantKeptChars\",555],[\"assistantSourceChars\",950],[\"budgetChars\",2495],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",17],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",4],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",13],[\"toolUnknownKept\",17],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",17],[\"userExcerpted\",5],[\"userFolded\",4],[\"userFull\",4],[\"userKept\",9],[\"userKeptChars\",664],[\"userSourceChars\",1234]]",
+    "textSha256": "37f9fd3f3a6710dc18127c10ae7535f19f8800a5eff5d9ed300a36248436146d"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 2841,
+    "reservedChars": 155,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",3],[\"assistantFolded\",3],[\"assistantFull\",2],[\"assistantKept\",5],[\"assistantKeptChars\",550],[\"assistantSourceChars\",950],[\"budgetChars\",2669],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",17],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",5],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",12],[\"toolUnknownKept\",17],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",17],[\"userExcerpted\",7],[\"userFolded\",3],[\"userFull\",3],[\"userKept\",10],[\"userKeptChars\",657],[\"userSourceChars\",1617]]",
+    "textSha256": "da3cc09529fc800fd9132255ce33cf59fedf27d2906f648c9f9825d7a528c158"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [
+     112,
+     130
+    ],
+    "removed": [
+     102,
+     106,
+     116
+    ]
+   },
+   "folds": {
+    "user": 3,
+    "assistant": 3,
+    "tool": 0
+   },
+   "countDelta": {
+    "assistantExcerpted": 1,
+    "assistantFull": -1,
+    "assistantKeptChars": -5,
+    "budgetChars": 174,
+    "toolNormal": 1,
+    "toolShort": -1,
+    "userExcerpted": 2,
+    "userFolded": -1,
+    "userFull": -1,
+    "userKept": 1,
+    "userKeptChars": -7,
+    "userSourceChars": 383
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 2674 -> 2841; changed counts: assistantExcerpted, assistantFull, assistantKeptChars, budgetChars, toolNormal, toolShort, userExcerpted, userFolded, userFull, userKept, userKeptChars, userSourceChars"
+  },
+  {
+   "id": "random-1111",
+   "hs": [
+    "R1",
+    "R4"
+   ],
+   "stages": {
+    "R1": true,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 1490,
+    "reservedChars": 102,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",2],[\"assistantFolded\",12],[\"assistantFull\",0],[\"assistantKept\",2],[\"assistantKeptChars\",256],[\"assistantSourceChars\",596],[\"budgetChars\",1442],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",8],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",7],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",1],[\"toolUnknownKept\",8],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",8],[\"userExcerpted\",2],[\"userFolded\",4],[\"userFull\",4],[\"userKept\",6],[\"userKeptChars\",388],[\"userSourceChars\",858]]",
+    "textSha256": "7cb3222a99075d0be97df6747713b8fbc2746a2f2e69c3ed28d30b42b7246c14"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 1456,
+    "reservedChars": 102,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",2],[\"assistantFolded\",12],[\"assistantFull\",0],[\"assistantKept\",2],[\"assistantKeptChars\",192],[\"assistantSourceChars\",596],[\"budgetChars\",1385],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",8],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",6],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",2],[\"toolUnknownKept\",8],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",8],[\"userExcerpted\",2],[\"userFolded\",4],[\"userFull\",4],[\"userKept\",6],[\"userKeptChars\",452],[\"userSourceChars\",858]]",
+    "textSha256": "991f81f7d58b64afb06180bbcbead76a741b548f704ce88a5addd9754a86fd54"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     100,
+     125
+    ]
+   },
+   "folds": {
+    "user": 4,
+    "assistant": 12,
+    "tool": 0
+   },
+   "countDelta": {
+    "assistantKeptChars": -64,
+    "budgetChars": -57,
+    "toolNormal": -1,
+    "toolShort": 1,
+    "userKeptChars": 64
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; R1 borrow order: unused quota now goes user -> tool -> assistant (toolKept 8 -> 8, toolOmitted 0 -> 0, assistantKeptChars 256 -> 192); usedChars 1490 -> 1456; changed counts: assistantKeptChars, budgetChars, toolNormal, toolShort, userKeptChars"
+  },
+  {
+   "id": "random-1112",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 149,
+    "reservedChars": 24,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",2],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",176],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",0],[\"userFolded\",1],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "5e377cdac6af84a73cf9ada2f209c3c10fab2a1ffb600ab40be97864665d66f2"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 137,
+    "reservedChars": 24,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",2],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",159],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",0],[\"userExcerpted\",0],[\"userFolded\",1],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "11f0859eab5c7be8133e8162022160e599c17785942bba990269e5fb8ff09cec"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     100,
+     101,
+     102,
+     102
+    ]
+   },
+   "folds": {
+    "user": 1,
+    "assistant": 2,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": -17
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 149 -> 137; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1118",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "budget-too-small",
+    "usedChars": 0,
+    "reservedChars": 0,
+    "counts": "[[\"budgetChars\",3]]",
+    "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "next": {
+    "kind": "budget-too-small",
+    "usedChars": 0,
+    "reservedChars": 0,
+    "counts": "[[\"budgetChars\",-111]]",
+    "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "textChanged": false,
+   "refs": {
+    "added": [],
+    "removed": []
+   },
+   "folds": {
+    "user": 0,
+    "assistant": 0,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": -114
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 0 -> 0; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1120",
+   "hs": [
+    "R1"
+   ],
+   "stages": {
+    "R1": true,
+    "R4": false
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 1461,
+    "reservedChars": 135,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",3],[\"assistantFolded\",5],[\"assistantFull\",0],[\"assistantKept\",3],[\"assistantKeptChars\",320],[\"assistantSourceChars\",899],[\"budgetChars\",1372],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",13],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",1],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",12],[\"toolUnknownKept\",13],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",13],[\"userExcerpted\",0],[\"userFolded\",0],[\"userFull\",4],[\"userKept\",4],[\"userKeptChars\",440],[\"userSourceChars\",440]]",
+    "textSha256": "882b019796ce47f3c6eb71dce76f9c841a5f6258414163a9bb5fc79faf3d84a0"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 1463,
+    "reservedChars": 135,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",2],[\"assistantFolded\",6],[\"assistantFull\",0],[\"assistantKept\",2],[\"assistantKeptChars\",256],[\"assistantSourceChars\",557],[\"budgetChars\",1372],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",13],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",5],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",8],[\"toolUnknownKept\",13],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",13],[\"userExcerpted\",0],[\"userFolded\",0],[\"userFull\",4],[\"userKept\",4],[\"userKeptChars\",440],[\"userSourceChars\",440]]",
+    "textSha256": "38f90848d464a4cbb72de242dceb4615abebc209cd517594921b6bd7eacdde56"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     114,
+     114
+    ]
+   },
+   "folds": {
+    "user": 0,
+    "assistant": 6,
+    "tool": 0
+   },
+   "countDelta": {
+    "assistantExcerpted": -1,
+    "assistantFolded": 1,
+    "assistantKept": -1,
+    "assistantKeptChars": -64,
+    "assistantSourceChars": -342,
+    "toolNormal": 4,
+    "toolShort": -4
+   },
+   "reason": "R1 borrow order: unused quota now goes user -> tool -> assistant (toolKept 13 -> 13, toolOmitted 0 -> 0, assistantKeptChars 320 -> 256); usedChars 1461 -> 1463; changed counts: assistantExcerpted, assistantFolded, assistantKept, assistantKeptChars, assistantSourceChars, toolNormal, toolShort"
+  },
+  {
+   "id": "random-1122",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 1431,
+    "reservedChars": 123,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",2],[\"assistantFolded\",1],[\"assistantFull\",1],[\"assistantKept\",3],[\"assistantKeptChars\",232],[\"assistantSourceChars\",657],[\"budgetChars\",1353],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",7],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",7],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",7],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",7],[\"userExcerpted\",3],[\"userFolded\",0],[\"userFull\",3],[\"userKept\",6],[\"userKeptChars\",380],[\"userSourceChars\",1003]]",
+    "textSha256": "4b239b63a1676076475131ba570cb0a202076d14f20465b28d3c144dca5532e8"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 1425,
+    "reservedChars": 123,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",2],[\"assistantFolded\",1],[\"assistantFull\",1],[\"assistantKept\",3],[\"assistantKeptChars\",232],[\"assistantSourceChars\",657],[\"budgetChars\",1359],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",7],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",7],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",7],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",7],[\"userExcerpted\",3],[\"userFolded\",0],[\"userFull\",3],[\"userKept\",6],[\"userKeptChars\",380],[\"userSourceChars\",1003]]",
+    "textSha256": "940a1441d79429a19608dc8e1d39360aab65751cd1e9f50df167ae6439810ed5"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     108,
+     108
+    ]
+   },
+   "folds": {
+    "user": 0,
+    "assistant": 1,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": 6
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 1431 -> 1425; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1123",
+   "hs": [
+    "R1"
+   ],
+   "stages": {
+    "R1": true,
+    "R4": false
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 757,
+    "reservedChars": 33,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",0],[\"assistantFull\",0],[\"assistantKept\",1],[\"assistantKeptChars\",192],[\"assistantSourceChars\",262],[\"budgetChars\",742],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",4],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",2],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",2],[\"toolUnknownKept\",4],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",4],[\"userExcerpted\",0],[\"userFolded\",0],[\"userFull\",1],[\"userKept\",1],[\"userKeptChars\",284],[\"userSourceChars\",284]]",
+    "textSha256": "e888b69df681bc85869243660343c2dfcd4084100dd43c5a37638103a1042fc4"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 729,
+    "reservedChars": 33,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",0],[\"assistantFull\",0],[\"assistantKept\",1],[\"assistantKeptChars\",128],[\"assistantSourceChars\",262],[\"budgetChars\",704],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",4],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",3],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",1],[\"toolUnknownKept\",4],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",4],[\"userExcerpted\",0],[\"userFolded\",0],[\"userFull\",1],[\"userKept\",1],[\"userKeptChars\",284],[\"userSourceChars\",284]]",
+    "textSha256": "17973f49c3ea67df26213a505c2160b766ca9140291d8399d68072b634a1699a"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": []
+   },
+   "folds": {
+    "user": 0,
+    "assistant": 0,
+    "tool": 0
+   },
+   "countDelta": {
+    "assistantKeptChars": -64,
+    "budgetChars": -38,
+    "toolNormal": 1,
+    "toolShort": -1
+   },
+   "reason": "R1 borrow order: unused quota now goes user -> tool -> assistant (toolKept 4 -> 4, toolOmitted 0 -> 0, assistantKeptChars 192 -> 128); usedChars 757 -> 729; changed counts: assistantKeptChars, budgetChars, toolNormal, toolShort"
+  },
+  {
+   "id": "random-1126",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 1457,
+    "reservedChars": 45,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",0],[\"assistantFull\",2],[\"assistantKept\",2],[\"assistantKeptChars\",357],[\"assistantSourceChars\",357],[\"budgetChars\",1368],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",9],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",2],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",7],[\"toolUnknownKept\",9],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",9],[\"userExcerpted\",4],[\"userFolded\",4],[\"userFull\",1],[\"userKept\",5],[\"userKeptChars\",299],[\"userSourceChars\",1259]]",
+    "textSha256": "93ab2cda1951d7adc547d332f030633e2a0ac0b1492d113d19d3903fa3f0d7d8"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 1550,
+    "reservedChars": 45,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",0],[\"assistantFull\",2],[\"assistantKept\",2],[\"assistantKeptChars\",357],[\"assistantSourceChars\",357],[\"budgetChars\",1468],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",9],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",3],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",6],[\"toolUnknownKept\",9],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",9],[\"userExcerpted\",4],[\"userFolded\",3],[\"userFull\",2],[\"userKept\",6],[\"userKeptChars\",372],[\"userSourceChars\",1332]]",
+    "textSha256": "39d5873437d0c5184058182c6f093bf8c3da43b34b1af508e05e9a060a3a1be4"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     102
+    ]
+   },
+   "folds": {
+    "user": 3,
+    "assistant": 0,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": 100,
+    "toolNormal": 1,
+    "toolShort": -1,
+    "userFolded": -1,
+    "userFull": 1,
+    "userKept": 1,
+    "userKeptChars": 73,
+    "userSourceChars": 73
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 1457 -> 1550; changed counts: budgetChars, toolNormal, toolShort, userFolded, userFull, userKept, userKeptChars, userSourceChars"
+  },
+  {
+   "id": "random-1129",
+   "hs": [
+    "R1",
+    "R4"
+   ],
+   "stages": {
+    "R1": true,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 254,
+    "reservedChars": 109,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",2],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",249],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",2],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",4],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",2],[\"toolUnknownKept\",2],[\"toolUnknownOmitted\",4],[\"toolUnknownTotal\",6],[\"userExcerpted\",0],[\"userFolded\",3],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "cb3841d79c0b8154917117016fd6bae28c5be72025dde168af52e6c4035c1f54"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 280,
+    "reservedChars": 109,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",2],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",270],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",3],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",3],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",3],[\"toolUnknownKept\",3],[\"toolUnknownOmitted\",3],[\"toolUnknownTotal\",6],[\"userExcerpted\",0],[\"userFolded\",3],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "23347f7cc374bebbe1e5097660c6b7d99e68eb5054e873875b040b5f5fb39549"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     102,
+     108
+    ]
+   },
+   "folds": {
+    "user": 3,
+    "assistant": 2,
+    "tool": 3
+   },
+   "countDelta": {
+    "budgetChars": 21,
+    "toolKept": 1,
+    "toolOmitted": -1,
+    "toolShort": 1,
+    "toolUnknownKept": 1,
+    "toolUnknownOmitted": -1
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; R1 borrow order: unused quota now goes user -> tool -> assistant (toolKept 2 -> 3, toolOmitted 4 -> 3, assistantKeptChars 0 -> 0); usedChars 254 -> 280; changed counts: budgetChars, toolKept, toolOmitted, toolShort, toolUnknownKept, toolUnknownOmitted"
+  },
+  {
+   "id": "random-1143",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 624,
+    "reservedChars": 176,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",2],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",583],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",3],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",3],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",3],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",3],[\"userExcerpted\",3],[\"userFolded\",2],[\"userFull\",0],[\"userKept\",3],[\"userKeptChars\",192],[\"userSourceChars\",756]]",
+    "textSha256": "9426a5a358c2f46d6ce634b5e4bf45fe42d16349b414932fed29728f1cd26e32"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 615,
+    "reservedChars": 176,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",1],[\"assistantFull\",0],[\"assistantKept\",1],[\"assistantKeptChars\",64],[\"assistantSourceChars\",138],[\"budgetChars\",583],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",3],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",3],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",3],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",3],[\"userExcerpted\",2],[\"userFolded\",3],[\"userFull\",0],[\"userKept\",2],[\"userKeptChars\",128],[\"userSourceChars\",533]]",
+    "textSha256": "40c591d2f6c4fd1b52197a33e744be0e86eabb39a1cbcb534fbf0a3eded92f02"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [
+     109
+    ],
+    "removed": [
+     104,
+     104,
+     108
+    ]
+   },
+   "folds": {
+    "user": 3,
+    "assistant": 1,
+    "tool": 0
+   },
+   "countDelta": {
+    "assistantExcerpted": 1,
+    "assistantFolded": -1,
+    "assistantKept": 1,
+    "assistantKeptChars": 64,
+    "assistantSourceChars": 138,
+    "userExcerpted": -1,
+    "userFolded": 1,
+    "userKept": -1,
+    "userKeptChars": -64,
+    "userSourceChars": -223
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 624 -> 615; changed counts: assistantExcerpted, assistantFolded, assistantKept, assistantKeptChars, assistantSourceChars, userExcerpted, userFolded, userKept, userKeptChars, userSourceChars"
+  },
+  {
+   "id": "random-1170",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 765,
+    "reservedChars": 5,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",2],[\"assistantFull\",0],[\"assistantKept\",1],[\"assistantKeptChars\",64],[\"assistantSourceChars\",289],[\"budgetChars\",729],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",6],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",1],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",5],[\"toolUnknownKept\",6],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",6],[\"userExcerpted\",2],[\"userFolded\",6],[\"userFull\",1],[\"userKept\",3],[\"userKeptChars\",195],[\"userSourceChars\",824]]",
+    "textSha256": "0a5f7f7010a7d8509bc2208d4381108e886b6d13dada8d0b28fe4828da8c30eb"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 793,
+    "reservedChars": 5,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",1],[\"assistantFolded\",2],[\"assistantFull\",0],[\"assistantKept\",1],[\"assistantKeptChars\",64],[\"assistantSourceChars\",289],[\"budgetChars\",758],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",6],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",4],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",2],[\"toolUnknownKept\",6],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",6],[\"userExcerpted\",2],[\"userFolded\",6],[\"userFull\",1],[\"userKept\",3],[\"userKeptChars\",195],[\"userSourceChars\",824]]",
+    "textSha256": "2ebfb407fb575de436de5ae88eba6d01712f7bdbd3781979efec07679978200a"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     101,
+     107
+    ]
+   },
+   "folds": {
+    "user": 6,
+    "assistant": 2,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": 29,
+    "toolNormal": 3,
+    "toolShort": -3
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 765 -> 793; changed counts: budgetChars, toolNormal, toolShort"
+  },
+  {
+   "id": "random-1177",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 328,
+    "reservedChars": 51,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",1],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",342],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",2],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",1],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",1],[\"toolUnknownKept\",2],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",2],[\"userExcerpted\",1],[\"userFolded\",0],[\"userFull\",1],[\"userKept\",2],[\"userKeptChars\",134],[\"userSourceChars\",468]]",
+    "textSha256": "434d0ca4ac315c8c96cef369a5098e71b4430452b0a98dd7eeaf02de346520ca"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 344,
+    "reservedChars": 51,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",1],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",349],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",2],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",2],[\"toolOmitted\",0],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",2],[\"toolUnknownOmitted\",0],[\"toolUnknownTotal\",2],[\"userExcerpted\",1],[\"userFolded\",1],[\"userFull\",0],[\"userKept\",1],[\"userKeptChars\",64],[\"userSourceChars\",398]]",
+    "textSha256": "53c486b1a7a05e58dfa340c6f6a2e0d07769d6add98a05d43009a6117d890fab"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     102,
+     102
+    ]
+   },
+   "folds": {
+    "user": 1,
+    "assistant": 1,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": 7,
+    "toolNormal": 1,
+    "toolShort": -1,
+    "userFolded": 1,
+    "userFull": -1,
+    "userKept": -1,
+    "userKeptChars": -70,
+    "userSourceChars": -70
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 328 -> 344; changed counts: budgetChars, toolNormal, toolShort, userFolded, userFull, userKept, userKeptChars, userSourceChars"
+  },
+  {
+   "id": "random-1181",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 159,
+    "reservedChars": 39,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",3],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",130],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",2],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",2],[\"toolUnknownTotal\",2],[\"userExcerpted\",0],[\"userFolded\",3],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "57e7caf9fca0497f4539050220e615c0b4aa488f4a4d71706747a6396395e4aa"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 153,
+    "reservedChars": 39,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",3],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",140],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",0],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",2],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",0],[\"toolUnknownKept\",0],[\"toolUnknownOmitted\",2],[\"toolUnknownTotal\",2],[\"userExcerpted\",0],[\"userFolded\",3],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "433435010993414bb722a861520c41208baebcf62007b701dbf0bb9b37c71949"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     102,
+     104
+    ]
+   },
+   "folds": {
+    "user": 3,
+    "assistant": 3,
+    "tool": 2
+   },
+   "countDelta": {
+    "budgetChars": 10
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 159 -> 153; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1182",
+   "hs": [
+    "R1"
+   ],
+   "stages": {
+    "R1": true,
+    "R4": false
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 250,
+    "reservedChars": 127,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",1],[\"assistantFull\",1],[\"assistantKept\",1],[\"assistantKeptChars\",58],[\"assistantSourceChars\",58],[\"budgetChars\",234],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",2],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",13],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",2],[\"toolUnknownKept\",2],[\"toolUnknownOmitted\",13],[\"toolUnknownTotal\",15],[\"userExcerpted\",0],[\"userFolded\",8],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "4b32283180dc8d6968bc2b44e57d85c83428aba4375ea2dbc8cb538ff2d0ee2a"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 217,
+    "reservedChars": 127,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",2],[\"assistantFull\",0],[\"assistantKept\",0],[\"assistantKeptChars\",0],[\"assistantSourceChars\",0],[\"budgetChars\",234],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",3],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",12],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",3],[\"toolUnknownKept\",3],[\"toolUnknownOmitted\",12],[\"toolUnknownTotal\",15],[\"userExcerpted\",0],[\"userFolded\",8],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "ef1c754bc804d45b0b0f9c7bc87c2ff32fb1cbfe5de7d39cf828c71be1ea4b50"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     113
+    ]
+   },
+   "folds": {
+    "user": 8,
+    "assistant": 2,
+    "tool": 12
+   },
+   "countDelta": {
+    "assistantFolded": 1,
+    "assistantFull": -1,
+    "assistantKept": -1,
+    "assistantKeptChars": -58,
+    "assistantSourceChars": -58,
+    "toolKept": 1,
+    "toolOmitted": -1,
+    "toolShort": 1,
+    "toolUnknownKept": 1,
+    "toolUnknownOmitted": -1
+   },
+   "reason": "R1 borrow order: unused quota now goes user -> tool -> assistant (toolKept 2 -> 3, toolOmitted 13 -> 12, assistantKeptChars 58 -> 0); usedChars 250 -> 217; changed counts: assistantFolded, assistantFull, assistantKept, assistantKeptChars, assistantSourceChars, toolKept, toolOmitted, toolShort, toolUnknownKept, toolUnknownOmitted"
+  },
+  {
+   "id": "random-1187",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "budget-too-small",
+    "usedChars": 0,
+    "reservedChars": 23,
+    "counts": "[[\"budgetChars\",8]]",
+    "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "next": {
+    "kind": "budget-too-small",
+    "usedChars": 0,
+    "reservedChars": 23,
+    "counts": "[[\"budgetChars\",20]]",
+    "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "textChanged": false,
+   "refs": {
+    "added": [],
+    "removed": []
+   },
+   "folds": {
+    "user": 0,
+    "assistant": 0,
+    "tool": 0
+   },
+   "countDelta": {
+    "budgetChars": 12
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 0 -> 0; changed counts: budgetChars"
+  },
+  {
+   "id": "random-1189",
+   "hs": [
+    "R4"
+   ],
+   "stages": {
+    "R1": false,
+    "R4": true
+   },
+   "baseline": {
+    "kind": "ok",
+    "usedChars": 257,
+    "reservedChars": 107,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",5],[\"assistantFull\",1],[\"assistantKept\",1],[\"assistantKeptChars\",14],[\"assistantSourceChars\",14],[\"budgetChars\",252],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",2],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",4],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",2],[\"toolUnknownKept\",2],[\"toolUnknownOmitted\",4],[\"toolUnknownTotal\",6],[\"userExcerpted\",0],[\"userFolded\",5],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "07b98ea2e412724d121bd2a532ddb69dd18db7de8c1420060e4ddf9741e60c20"
+   },
+   "next": {
+    "kind": "ok",
+    "usedChars": 283,
+    "reservedChars": 107,
+    "counts": "[[\"annotationBlockedRejected\",0],[\"annotationGoalRejected\",0],[\"assistantExcerpted\",0],[\"assistantFolded\",5],[\"assistantFull\",1],[\"assistantKept\",1],[\"assistantKeptChars\",14],[\"assistantSourceChars\",14],[\"budgetChars\",258],[\"toolBlockedKept\",0],[\"toolBlockedTotal\",0],[\"toolErrorKept\",0],[\"toolErrorOmitted\",0],[\"toolErrorTotal\",0],[\"toolGoalKept\",0],[\"toolGoalTotal\",0],[\"toolKept\",3],[\"toolMutationKept\",0],[\"toolMutationOmitted\",0],[\"toolMutationTotal\",0],[\"toolNormal\",0],[\"toolOmitted\",3],[\"toolReadonlyKept\",0],[\"toolReadonlyOmitted\",0],[\"toolReadonlyTotal\",0],[\"toolShort\",3],[\"toolUnknownKept\",3],[\"toolUnknownOmitted\",3],[\"toolUnknownTotal\",6],[\"userExcerpted\",0],[\"userFolded\",5],[\"userFull\",0],[\"userKept\",0],[\"userKeptChars\",0],[\"userSourceChars\",0]]",
+    "textSha256": "793f1af5b6f9ac43895e157ac9d829a575ef4b059477ee3f4ef54b5bb0cb2ccd"
+   },
+   "textChanged": true,
+   "refs": {
+    "added": [],
+    "removed": [
+     101,
+     114
+    ]
+   },
+   "folds": {
+    "user": 5,
+    "assistant": 5,
+    "tool": 3
+   },
+   "countDelta": {
+    "budgetChars": 6,
+    "toolKept": 1,
+    "toolOmitted": -1,
+    "toolShort": 1,
+    "toolUnknownKept": 1,
+    "toolUnknownOmitted": -1
+   },
+   "reason": "R4 marker text: \"; scan saved history #a..#b\" -> \"; recall range:[a, b]\" (shorter, executable) and the tool marker names its annotated rows; usedChars 257 -> 283; changed counts: budgetChars, toolKept, toolOmitted, toolShort, toolUnknownKept, toolUnknownOmitted"
+  }
+ ]
+}

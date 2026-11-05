@@ -42,7 +42,18 @@ const sha = (value: string): string => createHash("sha256").update(value).digest
 const countsKey = (counts: Record<string, number>): string =>
   JSON.stringify(Object.keys(counts).sort().map((key) => [key, counts[key]]));
 
+const successor = JSON.parse(
+  readFileSync(join(import.meta.dir, "fixtures", "allocator-golden-0.1.6.json"), "utf8"),
+) as { cases: { id: string }[] };
+
 const registered = new Map(registry.cases.map((record) => [record.id, record]));
+/**
+ * Records a later reviewed layer already owns. Their current output is the
+ * 0.1.6 value, so the 0.1.5 values are pinned as that layer's baseline instead;
+ * every other record is still asserted here, and the set equality below is
+ * evaluated after removing the successor's records in both directions.
+ */
+const superseded = new Set(successor.cases.map((record) => record.id));
 const frozenById = new Map(frozen.cases.map((record) => [record.id, record]));
 const cases = buildAllocatorCases();
 
@@ -72,7 +83,7 @@ describe("allocator golden 0.1.5", () => {
     }
   });
 
-  it("the registered set equals the set that actually changed", () => {
+  it("the registered set equals the set that actually changed (before 0.1.6)", () => {
     const changed = new Set<string>();
     for (const testCase of cases) {
       const baseline = frozenById.get(testCase.id)!;
@@ -87,15 +98,19 @@ describe("allocator golden 0.1.5", () => {
       const sameText = baseline.shape === "full"
         ? baseline.text === selection.text
         : baseline.textSha256 === sha(selection.text);
-      if (!sameMetadata || !sameText) changed.add(testCase.id);
+      if ((!sameMetadata || !sameText) && !superseded.has(testCase.id)) changed.add(testCase.id);
     }
-    // Neither a missing registration nor an extra one is allowed.
-    expect([...changed].sort()).toEqual([...registered.keys()].sort());
+    // Neither a missing registration nor an extra one is allowed. Records the
+    // successor layer owns are removed from both sides, not just from the
+    // measured set, so neither a missing nor an extra registration can hide.
+    expect([...changed].sort()).toEqual(
+      [...registered.keys()].filter((id) => !superseded.has(id)).sort(),
+    );
   });
 
   for (const testCase of cases) {
     const record = registered.get(testCase.id);
-    if (!record) continue;
+    if (!record || superseded.has(testCase.id)) continue;
     it(`reproduces the reviewed 0.1.5 values for ${testCase.id}`, () => {
       const selection = allocateBriefBudget(testCase.candidates, {
         maxChars: testCase.maxChars,

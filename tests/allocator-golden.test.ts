@@ -24,6 +24,9 @@ const fixture = JSON.parse(fixtureBytes.toString("utf8")) as { cases: GoldenReco
 const registry = JSON.parse(
   readFileSync(join(import.meta.dir, "fixtures", "allocator-golden-0.1.5.json"), "utf8"),
 ) as { cases: { id: string }[] };
+const registry016 = JSON.parse(
+  readFileSync(join(import.meta.dir, "fixtures", "allocator-golden-0.1.6.json"), "utf8"),
+) as { cases: { id: string }[] };
 
 const sha = (value: string): string => createHash("sha256").update(value).digest("hex");
 const countsKey = (counts: Record<string, number>): string =>
@@ -31,6 +34,7 @@ const countsKey = (counts: Record<string, number>): string =>
 
 const expected = new Map(fixture.cases.map((record) => [record.id, record]));
 const changedIn015 = new Set(registry.cases.map((record) => record.id));
+const changedIn016 = new Set(registry016.cases.map((record) => record.id));
 const cases = buildAllocatorCases();
 
 /**
@@ -46,6 +50,11 @@ const cases = buildAllocatorCases();
  * depth). The document itself stays frozen; those records are asserted against
  * tests/fixtures/allocator-golden-0.1.5.json in allocator-golden-0.1.5.test.ts,
  * which also proves the reviewed set equals the set that actually changed.
+ *
+ * 0.1.6: 58 further records changed (borrow order, executable markers). They are
+ * asserted against tests/fixtures/allocator-golden-0.1.6.json in
+ * allocator-golden-0.1.6.test.ts, which also pins each reviewer baseline to the
+ * predecessor's output. Everything else here is still asserted byte-for-byte.
  */
 describe("allocator golden", () => {
   it("keeps the 0.1.4 fixture document frozen", () => {
@@ -64,10 +73,13 @@ describe("allocator golden", () => {
         reservedChars: testCase.reservedChars,
       });
 
-      if (changedIn015.has(testCase.id)) {
-        // Reviewed 0.1.5 change: the original values are kept as the baseline
-        // in the sibling fixture and the new values are asserted there.
-        expect(registry.cases.some((item) => item.id === testCase.id)).toBe(true);
+      if (changedIn015.has(testCase.id) || changedIn016.has(testCase.id)) {
+        // Reviewed change: the original values are kept as the baseline in the
+        // sibling fixtures and the new values are asserted there.
+        expect(
+          registry.cases.some((item) => item.id === testCase.id)
+            || registry016.cases.some((item) => item.id === testCase.id),
+        ).toBe(true);
         return;
       }
 

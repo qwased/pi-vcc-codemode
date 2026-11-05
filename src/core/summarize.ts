@@ -51,9 +51,11 @@ export interface RankedCompileInput extends CompileInput {
    */
   briefHistory?: BriefHistory;
   /**
-   * Whole-brief char budget for the new path (§7.1, hook-computed):
-   * round(clamp(15 * historyBlockCount, 1100, 2000) * charsPerToken).
-   * Without it the input keeps the legacy ranked path.
+   * Whole-brief char budget for the new path (§7.1/§4.5, hook-computed):
+   * round(clamp(15 * historyBlockCount, 1100, ceiling(tokensBefore)) *
+   * charsPerToken), where the ceiling is the 0.1.6 ladder
+   * min(3000, 2000 + 0.0025 * max(0, ctx - 200000)). Without it the input
+   * keeps the legacy ranked path.
    */
   briefBudgetChars?: number;
   /** Internal ablation seam for the audit; production leaves it unset. */

@@ -649,8 +649,12 @@ const allocateToolRole = (
   let omittedMin = Number.POSITIVE_INFINITY;
   let omittedMax = Number.NEGATIVE_INFINITY;
   let omittedAllNumeric = true;
+  // Omitted rows that carried a `// goal:`: navigation only, never a claim
+  // that the step ran, succeeded or is still current.
+  let omittedIntent = 0;
   const omit = (candidate: BriefCandidate): void => {
     omittedCount++;
+    if (candidate.hint?.goal) omittedIntent++;
     const ref = candidate.sourceIndex;
     if (typeof ref === "number") {
       if (ref < omittedMin) omittedMin = ref;
@@ -664,7 +668,11 @@ const allocateToolRole = (
   }
   const markerFor = (): string =>
     omittedCount > 0
-      ? formatToolOmissionMarker(omittedCount, omittedAllNumeric ? { min: omittedMin, max: omittedMax } : null)
+      ? formatToolOmissionMarker(
+          omittedCount,
+          omittedAllNumeric ? { min: omittedMin, max: omittedMax } : null,
+          omittedIntent,
+        )
       : "";
   let marker = markerFor();
   let used = marker ? meter.marker(marker) : 0;
@@ -1039,15 +1047,25 @@ const allocateOnce = (
   const assistants = candidates.filter((candidate) => candidate.role === "assistant");
   const tools = candidates.filter((candidate) => candidate.role === "tool");
 
+  // Initial split: user 40%, assistant 30%, tool the remainder (30%). Only the
+  // borrowing order below changes in 0.1.6; these shares do not.
   let userQuota = Math.floor(bodyBudget * 0.4);
   let assistantQuota = Math.floor(bodyBudget * 0.3);
   let toolQuota = bodyBudget - userQuota - assistantQuota;
+  const toolQuotaInitial = toolQuota;
 
   let userAlloc = allocateTextRole(users, userQuota, meter);
   let assistantAlloc = allocateTextRole(assistants, assistantQuota, meter);
   let toolAlloc = allocateToolRole(tools, toolQuota, meter);
 
   // Borrow unused quota, in order, only into roles that are not fully kept.
+  // Order: user, then tool, then assistant. The tool pool grows without bound
+  // with the history (every call and result is a candidate), while the text
+  // roles are bounded by the number of turns; letting the assistant claim spare
+  // quota before the tools ranked the unbounded set last on every compaction,
+  // so older intent rows were dropped first. The shares (40/30/30), the
+  // reserves, contraction and the retry above are unchanged: this decides who
+  // inherits leftover quota, not how much quota exists.
   for (let pass = 0; pass < 2; pass++) {
     let unused = bodyBudget - (userAlloc.used + assistantAlloc.used + toolAlloc.used);
     if (unused <= 0) break;
@@ -1063,21 +1081,21 @@ const allocateOnce = (
       }
     }
     if (unused <= 0) break;
-    if (!assistantAlloc.full) {
-      const next = allocateTextRole(assistants, assistantAlloc.used + unused, meter);
-      if (next.used > assistantAlloc.used) {
-        assistantQuota = assistantAlloc.used + unused;
-        assistantAlloc = next;
-        unused = bodyBudget - (userAlloc.used + assistantAlloc.used + toolAlloc.used);
-        progressed = true;
-      }
-    }
-    if (unused <= 0) break;
     if (!toolAlloc.full) {
       const next = allocateToolRole(tools, toolAlloc.used + unused, meter);
       if (next.used > toolAlloc.used) {
         toolQuota = toolAlloc.used + unused;
         toolAlloc = next;
+        unused = bodyBudget - (userAlloc.used + assistantAlloc.used + toolAlloc.used);
+        progressed = true;
+      }
+    }
+    if (unused <= 0) break;
+    if (!assistantAlloc.full) {
+      const next = allocateTextRole(assistants, assistantAlloc.used + unused, meter);
+      if (next.used > assistantAlloc.used) {
+        assistantQuota = assistantAlloc.used + unused;
+        assistantAlloc = next;
         progressed = true;
       }
     }
@@ -1091,7 +1109,16 @@ const allocateOnce = (
     usedChars: assembled.usedChars,
     reservedChars: 0,
     counts: { ...assembled.counts, budgetChars: bodyBudget },
-    metrics: assembled.metrics,
+    // The quota channels are additive numbers for review: what the tool role
+    // was offered at the start, and what each role ended with after borrowing.
+    // They are limits, not usage; the counts.*KeptChars fields stay usage.
+    metrics: {
+      ...assembled.metrics,
+      quotaToolInitialChars: toolQuotaInitial,
+      quotaUserFinalChars: userQuota,
+      quotaToolFinalChars: toolQuota,
+      quotaAssistantFinalChars: assistantQuota,
+    },
     ...(assembled.targets.length > 0 ? { targets: assembled.targets } : {}),
   };
 };

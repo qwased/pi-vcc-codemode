@@ -323,7 +323,7 @@ describe("new codemode brief allocation", () => {
     }));
     const selection = alloc(blocks, 500);
     expect(selection.kind).toBe("ok");
-    expect(selection.text).toMatch(/\[\d+ older user messages omitted; scan saved history #\d+..#\d+\]/);
+    expect(selection.text).toMatch(/\[\d+ older user messages omitted; recall range:\[\d+, \d+\]\]/);
     expect(selection.text).toContain("u9");
     expect(selection.text).not.toContain("u0 ");
     expect(selection.usedChars + selection.reservedChars).toBeLessThanOrEqual(500);
@@ -452,5 +452,79 @@ describe("new codemode brief allocation", () => {
       expect(selection.kind).toBe("ok");
       expect(selection.usedChars + selection.reservedChars).toBeLessThanOrEqual(budget);
     }
+  });
+});
+
+describe("0.1.6: borrow order and quota channels", () => {
+  /** One short user row, ten bounded assistant texts, then a large tool pool. */
+  const mixedPool = (): NormalizedBlock[] => {
+    const blocks: NormalizedBlock[] = [{ kind: "user", text: "u short", sourceIndex: 0 }];
+    for (let i = 0; i < 10; i++) {
+      blocks.push({ kind: "assistant", text: `a${i} ${"y".repeat(180)}`, sourceIndex: 1 + i });
+    }
+    for (let i = 0; i < 30; i++) {
+      blocks.push({ kind: "tool_call", name: "Read", args: { path: `src/f${i}.ts` }, sourceIndex: 11 + i });
+    }
+    return blocks;
+  };
+
+  it("unused quota is offered to the tools before the assistant", () => {
+    const selection = alloc(mixedPool(), 1000);
+    expect(selection.kind).toBe("ok");
+    const metrics = selection.metrics!;
+    // The tool role ends with the leftover the assistant used to take.
+    expect(metrics.quotaToolFinalChars).toBeGreaterThan(metrics.quotaAssistantFinalChars);
+    expect(selection.counts.toolKept).toBe(24);
+    // The assistant stays inside its own share: depth is bought from narration,
+    // never from raising the total.
+    expect(selection.counts.assistantFolded).toBe(8);
+    expect(selection.counts.assistantKeptChars).toBe(128);
+    expect(selection.usedChars + selection.reservedChars).toBeLessThanOrEqual(1000);
+  });
+
+  it("with no tool candidates the assistant still inherits the leftover", () => {
+    const selection = alloc(mixedPool().filter((block) => block.kind !== "tool_call"), 1000);
+    expect(selection.kind).toBe("ok");
+    // No tool rows exist, so a tool-first order cannot starve the assistant:
+    // it inherits the leftover the user role did not use. Two rows still fold
+    // because ten 183-unit excerpts cost more than 987 chars, not because the
+    // quota was withheld.
+    expect(selection.metrics!.quotaAssistantFinalChars).toBeGreaterThanOrEqual(900);
+    expect(selection.counts.assistantKept).toBe(8);
+    expect(selection.counts.assistantKeptChars).toBeGreaterThan(300);
+  });
+
+  it("the user role keeps the first claim on leftover quota", () => {
+    const blocks: NormalizedBlock[] = Array.from({ length: 12 }, (_, i) => ({
+      kind: "user" as const,
+      text: `user${i} ${"x".repeat(400)}`,
+      sourceIndex: i,
+    }));
+    for (let i = 0; i < 10; i++) {
+      blocks.push({ kind: "tool_call", name: "Read", args: { path: `src/g${i}.ts` }, sourceIndex: 100 + i });
+    }
+    const selection = alloc(blocks, 1200);
+    const metrics = selection.metrics!;
+    expect(metrics.quotaUserFinalChars).toBe(916);
+    expect(metrics.quotaUserFinalChars).toBeGreaterThan(metrics.quotaToolFinalChars);
+    expect(selection.counts.userKeptChars).toBe(512);
+  });
+
+  it("the quota channels are additive: counts keeps its frozen keys", () => {
+    const selection = alloc(mixedPool(), 1000);
+    const metrics = selection.metrics!;
+    for (const key of ["quotaToolInitialChars", "quotaToolFinalChars", "quotaUserFinalChars", "quotaAssistantFinalChars"]) {
+      expect(Object.keys(selection.counts)).not.toContain(key);
+      expect(typeof metrics[key]).toBe("number");
+    }
+    // The initial tool share is exactly the documented remainder of 40/30/30 at
+    // the body budget the final attempt used.
+    const budget = selection.counts.budgetChars;
+    expect(metrics.quotaToolInitialChars).toBe(
+      budget - Math.floor(budget * 0.4) - Math.floor(budget * 0.3),
+    );
+    // A role never spends more than the quota it ended with.
+    expect(selection.counts.userKeptChars).toBeLessThanOrEqual(metrics.quotaUserFinalChars);
+    expect(selection.counts.assistantKeptChars).toBeLessThanOrEqual(metrics.quotaAssistantFinalChars);
   });
 });
