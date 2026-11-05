@@ -2,6 +2,25 @@
 
 All notable changes to `pi-vcc-codemode` are documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- **A rebuilt `[Session Goal]` timeline (codemode path).** The section is rebuilt from the effective history on every compaction instead of being merged with the previous summary: the first user block with substantive lines supplies up to 4 head lines, the newest such block up to 2 tail lines, and each line is rendered as `- <text> (#N)`. When those caps drop lines, one counted marker follows: `- (+N earlier goal lines not shown; recall range:[a, b])`. The rule is positional (no keyword table, no language detection), so a Chinese instruction reaches the tail like an English one. The original task can no longer slide out of the header with no marker. The header's 20% share can still trim the section from the end; `details.headerSections.omitted` reports that, and no claim says the newest goal never drops.
+- **`details.goalTimeline` and the ladder inputs in `details.briefBudget`.** A codemode compaction now records `{headLines, tailLines, omitted, cited, mode}` and adds `contextTokens`/`ceilingTokens` to `briefBudget`. Records written by older versions have neither and are reported as goal-timeline unknown and budget unknown; nothing is backfilled.
+
+### Changed
+
+- **Unused brief quota is offered to tool rows before the assistant.** The 40/30/30 split, the error/direct reserves, the contraction order and the retry are unchanged; only the borrowing order became user -> tool -> assistant. The tool pool is the only candidate set that grows without bound with the history, so ranking it last dropped the oldest intent on every compaction. In the 26-compaction real replay, intent retention rose from 17.2% to 24.3% and the assistant's kept text fell from 31,830 to 18,677 characters at the same total budget. Additive metrics `quotaToolInitialChars`, `quotaUserFinalChars`, `quotaToolFinalChars` and `quotaAssistantFinalChars` report the limits; `counts` keys and meaning are frozen.
+- **Omission markers are executable.** Text and tool markers now print `; recall range:[a, b]`; `scan` requires a query, so the old `; scan saved history #a..#b` could not be run at all. A tool marker whose omitted rows carried `// goal:` adds `, N with intent`. The count is navigation, not proof of success or current state. Marker text is 6 UTF-16 units shorter, which is why one more short row can fit. The legacy `omissionMarker` already used `recall range:[a, b]` and is byte-identical.
+- **Deep sessions get a budget ladder.** The ceiling is `min(3000, 2000 + 0.0025 * max(0, tokensBefore - 200000))` tokens: 200K and below is unchanged, 300K gives 2,250, 410K about 2,525, and 600K+ saturates at 3,000. The 1,100-token floor and the 15-per-block slope are unchanged, a missing or zero `tokensBefore` falls back to 2,000, and no `min(ceiling, needed)` refinement is applied. Only sessions above 200K see more budget.
+- **The allocator fixture is reviewed against a separate 0.1.6 diff list.** `tests/fixtures/allocator-golden.json` stays byte-identical (same SHA-256); 116 of its 242 records are still reproduced exactly, and the other 126 are covered by the two reviewed diff lists (87 from 0.1.5 plus 58 from 0.1.6, of which 19 moved in both). The 0.1.6 list records the 58 intentional changes (50 touched by the marker text, 12 by the borrow order, 4 by both) with the 0.1.5 output as their baseline; the intent count and the budget ladder change no record, because no golden candidate carries `hint.goal` and every case passes `maxChars` explicitly. The 0.1.6 test fails if the registered set and the actual changed set differ in either direction, and the 0.1.5 test now excludes the successor's records from both sides of its set equality.
+- **The audit reports the new shape.** `scripts/codemode-brief-audit.ts` uses the shared budget formula with the session's own `tokensBefore`, and adds per-compaction-ordinal tool rows, goal lines and assistant text lengths, count of `N with intent` annotations, and known/unknown counts for stored `details.goalTimeline`. Aggregates only: no message text is read or written.
+
+### Known issues
+
+- **The non-codemode `[Session Goal]` still caps at 8 lines from the head.** A session that keeps adding goals can silently drop its original one on the upstream path. 0.1.6 deliberately leaves that path byte-identical; the boundary is recorded in README and goes away with the semantic sections.
+
 ## [0.1.5] - 2026-10-29
 
 ### Added
